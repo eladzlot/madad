@@ -243,14 +243,40 @@ one chart:
   in all of them — weekly and monthly instruments compare vertically,
   and a one-off assessment sits at its true date rather than its own
   chart's left edge.
-- Y-axis: total score, scaled 0 to instrument max.
+- Y-axis: total score, spanning the instrument's own scale (revised
+  2026-10-20): STSS 17–85, IUS-12 12–60, PHQ-9 0–27. The range is derived
+  from the config (`shared/config/score-range.js`, cross-checked against the
+  scoring engine on every prod config): item option ranges, weights,
+  exclusions and the scoring method. Both ends are labelled; round ticks sit
+  between them. Two exceptions: when scored items sit in `if` branches (the
+  OCSRS's severity sliders, 0–220) the top is fitted to the data, because
+  that ceiling is unreachable in practice; and when the range cannot be
+  derived (`custom` totals, formula subscales) the axis spans 0 → the data,
+  as it did before.
 - Severity bands as horizontal background fills (when applicable).
 - A single line connecting session points, with markers at each session.
 - A baseline marker on the first session (visually distinct).
 - An optional dashed RCI threshold line (when psychometrics available).
 
-Subscales are available as additional togglable lines via a per-chart
-legend. Total is on by default; subscales are off by default.
+**Subscales** (revised 2026-10-20, supersedes togglable lines on the main
+chart): under the chart, a "תתי-סולמות (n)" toggle opens one small chart per
+subscale — small multiples, two to a row (one on a narrow card), closed by
+default. Decided over overlaying lines on the total chart, where subscales on
+their own ranges (5–25 against 17–85) and mean-scored subscales (1–7) do not
+share an axis, and over a selector that swaps the chart, which hides the
+comparison between subscales that the view exists for.
+
+- Each tile is a separate white tile on a faint panel, so subscales read as a
+  breakdown of the total rather than charts at its level.
+- Each tile spans its own subscale range and labels only its floor and
+  ceiling; dotted guides mark the sessions. Tiles keep a fixed aspect ratio —
+  a tile never stretches into a strip across the card.
+- The subscale line is slate, thinner, with square markers; the total is the
+  brand teal with circles. They differ in lightness and shape, not only hue.
+- No bands, cutoffs or RCI on a tile: those are defined on the total.
+- Markers are not interactive. The numbers are in the table view, the
+  tooltip on the total, and the detail panel.
+- Order: the config's subscale order.
 
 **Chart order** (decided 2026-08-22, AGG-7): charts are ordered by number
 of administrations, descending — the instrument the clinician has the most
@@ -284,9 +310,16 @@ or require inference. See `CONFIG_SCHEMA_SPEC.md` §7.*
 - An instrument may declare bands, cutoff lines, both, or neither.
   No `type` and no `cutoffs` → no overlay.
 
-Severity bands fade out when the total series is hidden (subscales-only
-view). Bands describe total-score ranges; applying them to a subscale
-would mislead.
+Bands are drawn at **45% opacity** on the chart and its export (revised
+2026-10-20), so they sit behind the data instead of competing with it. At
+45% adjacent bands are closer (smallest step ΔE 4.6 under protanopia and
+deuteranopia, against 9.3 opaque); every band carries its text label, so
+colour is a redundant cue on the chart. The item heatmap keeps the opaque
+ramp, because in compact mode colour is its only cue. Dark mode keeps its
+own lower opacity.
+
+Bands describe total-score ranges and never appear on subscale tiles
+(§5.1).
 
 ### 5.3 Reliable Change Index
 
@@ -426,8 +459,10 @@ generation timestamp, "מדד" footer.
 **Never on the image:** patient name, free-text patient responses.
 
 **Optional, default off:** `pid` (some recipients expect it as a
-cross-reference key, others treat any identifier as PHI), subscale
-lines.
+cross-reference key, others treat any identifier as PHI).
+
+Subscale tiles (§5.1) are not exported yet; the image shows the total chart
+only. Adding them is open (AGG-13).
 
 PNG sizing: ~1600 × 1000 px, rendered at 2× density.
 

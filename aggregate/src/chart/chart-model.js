@@ -8,7 +8,8 @@
 // Coordinate system: SVG viewBox units, y grows downward, time flows
 // left-to-right (D-10 — supersedes the spec's original RTL axis).
 
-import { linearScale, timeScale, paddedTimeDomain, yTickValues, niceMax } from './scales.js';
+import { linearScale, rangeScale, timeScale, paddedTimeDomain, yTickValues, rangeTickValues, niceMax } from './scales.js';
+import { scoreRange } from '../../../shared/config/score-range.js';
 
 // The axis always spans at least this many session-slots (§5.4 / D-13):
 // few sessions cluster left with visible "future"; beyond that the series
@@ -52,6 +53,23 @@ export function chartDims(px) {
   };
 }
 
+// Subscale small multiples (AGGREGATE_SPEC §5.1): two to a row under the
+// total chart. Same text-size rule as chartDims — the scale never drops below
+// MIN_SCALE — with a fixed aspect so a tile never stretches into a strip.
+export const SUB_DIMS = {
+  width: 400,
+  height: 160,
+  margin: { top: 8, right: 12, bottom: 22, left: 30 },
+};
+const SUB_ASPECT = 0.4;
+
+export function subChartDims(px) {
+  if (!(px > 0)) return { ...SUB_DIMS, scale: 1 };
+  const scale = Math.max(MIN_SCALE, px / SUB_DIMS.width);
+  const width = Math.round(px / scale);
+  return { width, height: Math.max(96, Math.round(width * SUB_ASPECT)), margin: SUB_DIMS.margin, scale };
+}
+
 // Horizontal inset for data points inside the plot: keeps the first marker
 // clear of the y-axis labels and the last marker clear of the right edge.
 export const X_INSET = 16;
@@ -68,6 +86,48 @@ export const X_INSET = 16;
 // deuteranopia. The heatmap prints each cell's value on top, so colour is a
 // redundant cue there — except in compact mode, where the cell is blank.
 export const SEVERITY_RAMP = ['#EBF7ED', '#E8E6BE', '#F6CA98', '#F6AD96', '#E99794'];
+
+// Severity bands are drawn at this opacity on the chart (and its export), so
+// the bands sit behind the data instead of competing with it (2026-10-20).
+// Bands carry text labels, so colour is a redundant cue there. The item
+// heatmap keeps the full ramp: in compact mode colour is its only cue.
+export const BAND_OPACITY = 0.45;
+
+/**
+ * The y-axis options for a questionnaire's total: its theoretical range and
+ * whether the top is a real ceiling. Empty when the range is unknown.
+ */
+export function totalRangeOptions(questionnaire) {
+  if (!questionnaire) return {};
+  const r = scoreRange(questionnaire);
+  return r.total ? { range: r.total, ceiling: !r.conditional } : {};
+}
+
+/**
+ * One series per subscale that has a score in at least one point, in the
+ * config's order (unknown ids after, as the data lists them).
+ * @returns {Array<{ id, points, range, ceiling }>}
+ */
+export function subscaleSeries(points, questionnaire) {
+  const r = questionnaire ? scoreRange(questionnaire) : { subscales: {}, conditional: false };
+  const seen = new Set();
+  for (const p of points ?? []) {
+    for (const [id, v] of Object.entries(p.subscales ?? {})) if (typeof v === 'number') seen.add(id);
+  }
+  const order = Object.keys(questionnaire?.scoring?.subscales ?? {})
+    .concat(Object.keys(questionnaire?.scoring?.subscaleFormulas ?? {}));
+  const ids = [...order.filter(id => seen.has(id)), ...[...seen].filter(id => !order.includes(id))];
+  return ids.map(id => {
+    const subPoints = points
+      .filter(p => typeof p.subscales?.[id] === 'number')
+      .map(p => ({ ...p, total: p.subscales[id] }));
+    const range = r.subscales[id];
+    return range
+      ? { id, points: subPoints, range, ceiling: !r.conditional }
+      // Formula subscales have no derivable range: 0 → the data's max.
+      : { id, points: subPoints, range: [0, niceMax(Math.max(...subPoints.map(p => p.total)))], ceiling: true };
+  });
+}
 
 // Default date label: day.month in local time, year appended when the
 // visible points span more than one year. Injectable for tests (UTC).
@@ -106,6 +166,12 @@ export function fullDateFormat(lang, locale) {
  * @param {Function} [args.formatDate]
  * @param {string}   [args.dir]        — 'rtl' | 'ltr', the UI language's direction; sets
  *                                       label anchors and is echoed back as `dir` for the renderers
+ * @param {[number,number]} [args.range] — the score's theoretical [min, max] (shared/config/score-range.js).
+ *                                       The axis starts at min; it ends at max when `ceiling` is set,
+ *                                       otherwise at the data (an unreachable ceiling would squash the line).
+ *                                       Absent: the axis spans 0 → the data, as before ranges existed.
+ * @param {boolean}  [args.ceiling]    — whether range[1] is a real ceiling (no conditional items)
+ * @param {boolean}  [args.sparseTicks] — label the two ends only (subscale small multiples)
  * @returns {object} render model
  */
 export function buildChartModel({
@@ -115,6 +181,9 @@ export function buildChartModel({
   dims = DIMS,
   formatDate = defaultFormatDate,
   dir = 'rtl',
+  range,
+  ceiling = false,
+  sparseTicks = false,
 }) {
   const { width, height, margin } = dims;
   const rtl = dir !== 'ltr';
@@ -138,16 +207,25 @@ export function buildChartModel({
   const bandRanges = interpretations?.type === 'severity' ? (interpretations.ranges ?? []) : [];
   const cutoffDefs = interpretations?.cutoffs ?? [];
 
-  // Y spans 0 → the largest of: observed totals, band tops, cutoff values —
-  // so overlays are always inside the chart without reimplementing each
-  // scoring method's theoretical max.
+  // Y spans the instrument's own scale when its range is known (STSS 17–85,
+  // a 1–5 subscale of five items 5–25), widened to keep every observed score,
+  // band and cutoff inside. Without a range it spans 0 → the largest of
+  // observed totals, band tops and cutoff values, rounded to a tick.
   const rawMax = Math.max(
     ...visible.map(p => p.total),
     ...bandRanges.map(r => r.max),
     ...cutoffDefs.map(c => c.value),
   );
-  const yMax = niceMax(rawMax);
-  const y = linearScale(yMax, plot.y + plot.h, plot.y);
+  let yMin = 0;
+  let yMax;
+  if (range) {
+    yMin = Math.min(range[0], ...visible.map(p => p.total), ...cutoffDefs.map(c => c.value));
+    yMax = ceiling ? Math.max(range[1], rawMax) : Math.min(niceMax(rawMax), Math.max(range[1], rawMax));
+    if (!(yMax > yMin)) yMax = yMin + 1;
+  } else {
+    yMax = niceMax(rawMax);
+  }
+  const y = range ? rangeScale(yMin, yMax, plot.y + plot.h, plot.y) : linearScale(yMax, plot.y + plot.h, plot.y);
   const xDomain = domain ?? paddedTimeDomain(visible.map(p => p.date), MIN_TIME_SLOTS);
   const x = timeScale(xDomain, plot.x + X_INSET, plot.x + plot.w - X_INSET);
 
@@ -164,13 +242,13 @@ export function buildChartModel({
   // Ranges are integer-inclusive (0–4, 5–9, …), so naive rendering leaves
   // 1-unit gaps between bands in continuous space. Bands tile instead:
   // each band's bottom chains to the previous band's top, the first starts
-  // at 0, and the topmost extends to the axis top (scores above the
+  // at the axis floor, and the topmost extends to the axis top (scores above the
   // instrument max are impossible; a bare strip up there reads as an
   // unlabelled zone).
   const sortedRanges = [...bandRanges].sort((a, b) => a.min - b.min);
   const bands = sortedRanges.map((r, i) => {
     const topValue = i === sortedRanges.length - 1 ? yMax : Math.min(r.max, yMax);
-    const bottomValue = i === 0 ? 0 : Math.min(sortedRanges[i - 1].max, yMax);
+    const bottomValue = i === 0 ? yMin : Math.max(yMin, Math.min(sortedRanges[i - 1].max, yMax));
     const rampIdx = sortedRanges.length === 1 ? 0
       : Math.round((i / (sortedRanges.length - 1)) * (SEVERITY_RAMP.length - 1));
     return {
@@ -215,14 +293,15 @@ export function buildChartModel({
   // ── Ticks ─────────────────────────────────────────────────────────────────
   // Dense series thin their date labels to ~labelTarget, anchored so the
   // newest session always keeps its label (same rule as the heatmap).
-  const yTicks = yTickValues(yMax).map(v => ({ y: y(v), label: String(v) }));
+  const tickValues = range ? rangeTickValues(yMin, yMax, { sparse: sparseTicks }) : yTickValues(yMax);
+  const yTicks = tickValues.map(v => ({ y: y(v), label: String(v) }));
   const labelTarget = Math.min(X_LABEL_TARGET, Math.max(2, Math.floor(plot.w / X_LABEL_SPACING)));
   const step = Math.max(1, Math.ceil(markers.length / labelTarget));
   const xTicks = markers
     .filter((_, i) => (markers.length - 1 - i) % step === 0)
     .map(m => ({ x: m.x, label: m.label }));
 
-  return { width, height, plot, dir, empty: false, bands, cutoffs, markers, linePath, xTicks, yTicks };
+  return { width, height, plot, dir, empty: false, bands, cutoffs, markers, linePath, xTicks, yTicks, yMin, yMax };
 }
 
 function round(n) {

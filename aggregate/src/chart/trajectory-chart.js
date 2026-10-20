@@ -11,6 +11,9 @@
 //   layout              → measured from the card's width (chartDims), so a
 //                         phone gets legible text and ≥ 44 px tap targets
 //   arrow keys          → move focus across points within the chart
+//   subscales           → under the chart, a toggle opens one small chart per
+//                         subscale (two to a row), each on its own range and
+//                         the shared time axis; closed by default (§5.1)
 //   view switcher       → segmented control in the card header (D-16):
 //                         גרף | מפת פריטים | טבלה — one view at a time;
 //                         the table remains the primary screen-reader
@@ -25,7 +28,10 @@ import { LitElement, html, svg, css, unsafeCSS } from 'lit';
 import { clinicianCss } from '../../../clinician/styles/clinician-styles.js';
 import { t, currentLang } from '../../../clinician/i18n/index.js';
 import { LANGS } from '../../../shared/i18n/core.js';
-import { buildChartModel, chartDims, axisDateFormat, fullDateFormat } from './chart-model.js';
+import {
+  buildChartModel, chartDims, subChartDims, totalRangeOptions, subscaleSeries,
+  axisDateFormat, fullDateFormat,
+} from './chart-model.js';
 import { buildHeatmapModel } from './heatmap-model.js';
 import { buildExportSvg, exportFilename, uniquePid } from './export-svg.js';
 import { svgBlob, svgToPngBlob, triggerDownload, canCopyImage, copyPngToClipboard } from './export-image.js';
@@ -40,6 +46,7 @@ export class TrajectoryChart extends LitElement {
     _exportPid:    { state: true },    // include pid on exported images (§6: opt-in, default off)
     _copied:       { state: true },    // transient "copied ✓" feedback on the copy button
     _width:        { state: true },    // content-box width in CSS px, 0 until measured
+    _subsOpen:     { state: true },    // subscale small multiples shown (§5.1: closed by default)
   };
 
   static styles = [unsafeCSS(clinicianCss), css`
@@ -133,10 +140,49 @@ export class TrajectoryChart extends LitElement {
       color: var(--color-text-muted, #5E7080);
     }
 
-    /* Pastel severity fills glare on a dark surface — keep the hue as a
-       hint rather than a floodlight. */
+    /* Bands sit behind the data at BAND_OPACITY (chart-model.js; the export
+       uses the same value). Pastel severity fills glare on a dark surface —
+       keep the hue as a hint rather than a floodlight. */
+    .band { opacity: 0.45; }
     @media (prefers-color-scheme: dark) {
       .band { opacity: 0.16; }
+    }
+
+    /* ── Subscale small multiples (§5.1) ─────────────────────────────────── */
+
+    .subs-toggle { margin-block-start: var(--space-sm, .5rem); }
+
+    .subs {
+      margin-block-start: var(--space-sm, .5rem);
+      background: var(--clin-subs-bg, #F8F9FB);
+      border-radius: 8px;
+      padding: var(--space-sm, .5rem);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm, .5rem);
+    }
+    .subs.one-col { grid-template-columns: minmax(0, 1fr); }
+
+    .tile {
+      background: var(--clin-card-bg, #fff);
+      border: 1px solid var(--clin-tile-border, #E3E7ED);
+      border-radius: var(--radius-sm, 6px);
+      padding: 6px 10px 4px;
+      min-inline-size: 0;
+    }
+
+    .tile-head {
+      display: flex;
+      align-items: baseline;
+      gap: .5rem;
+      flex-wrap: wrap;
+      font-size: var(--font-size-sm, .875rem);
+      color: var(--color-text, #162232);
+    }
+    .tile-head .range {
+      font-size: .75rem;
+      color: var(--color-text-muted, #546675);
+      font-variant-numeric: tabular-nums;
     }
 
     svg {
@@ -321,6 +367,7 @@ export class TrajectoryChart extends LitElement {
     this._exportPid = false;
     this._copied = false;
     this._width = 0;
+    this._subsOpen = false;
     this._resizeObserver = typeof ResizeObserver === 'function'
       ? new ResizeObserver(([entry]) => {
         const w = Math.round(entry.contentRect.width);
@@ -546,6 +593,7 @@ export class TrajectoryChart extends LitElement {
       dims,
       dir: LANGS[currentLang()].dir,
       formatDate: axisDateFormat(currentLang(), LANGS[currentLang()].locale),
+      ...totalRangeOptions(this.questionnaire),
     });
     const hitR = this._hitRadius(m.markers, scale);
 
@@ -629,6 +677,87 @@ export class TrajectoryChart extends LitElement {
       </svg>
 
       ${this._tooltip ? this._renderTooltip() : ''}
+      ${this._renderSubscales()}
+    `;
+  }
+
+  // Subscale small multiples: a toggle under the chart, then one tile per
+  // subscale, two to a row (one on a narrow card). Each tile is its own
+  // range and labels only its floor and ceiling; dotted guides mark the
+  // sessions. Markers are not interactive — the table view and the detail
+  // panel hold the numbers, and the tooltip on the total lists them too.
+  _renderSubscales() {
+    const subs = subscaleSeries(this.series.points, this.questionnaire);
+    if (subs.length === 0) return '';
+    const oneCol = this._width > 0 && this._width < 480;
+    return html`
+      <button
+        class="c-btn c-btn--sm c-btn--secondary subs-toggle"
+        aria-expanded=${this._subsOpen ? 'true' : 'false'}
+        aria-controls="subs"
+        @click=${() => { this._subsOpen = !this._subsOpen; }}
+      >${this._subsOpen ? '▾' : '▸'} ${t('chart.subscales', { n: subs.length })}</button>
+      ${this._subsOpen ? html`
+        <div id="subs" class="subs ${oneCol ? 'one-col' : ''}">
+          ${subs.map(sub => this._renderSubscaleTile(sub, oneCol))}
+        </div>
+      ` : ''}
+    `;
+  }
+
+  _renderSubscaleTile(sub, oneCol) {
+    // Tile content width: the card's, less the panel padding, the gap and
+    // the tile's own padding and border.
+    const tilePx = this._width > 0
+      ? (oneCol ? this._width - 16 : (this._width - 16 - 8) / 2) - 22
+      : 0;
+    const dims = subChartDims(tilePx);
+    const m = buildChartModel({
+      points: sub.points,
+      domain: this.domain,
+      dims,
+      dir: LANGS[currentLang()].dir,
+      formatDate: axisDateFormat(currentLang(), LANGS[currentLang()].locale),
+      range: sub.range,
+      ceiling: sub.ceiling,
+      sparseTicks: true,
+    });
+    const label = this._subscaleLabel(sub.id);
+    const values = sub.points.map(p => this._formatValue(p.total)).join(', ');
+    const s = 5;   // square marker side, viewBox units
+    return html`
+      <div class="tile">
+        <div class="tile-head">
+          <span>${label}</span>
+          <span class="range"><bdi dir="ltr">${sub.range[0]}–${sub.range[1]}</bdi></span>
+        </div>
+        <svg dir="ltr" viewBox="0 0 ${m.width} ${m.height}" role="img"
+             aria-label=${t('chart.subAria', { label, values })}>
+          ${m.yTicks.map(tk => svg`
+            <line x1=${m.plot.x} y1=${tk.y} x2=${m.plot.x + m.plot.w} y2=${tk.y}
+                  stroke="var(--clin-grid, #00000014)" stroke-width="1"></line>
+            <text x=${m.plot.x - 6} y=${tk.y + 3} text-anchor="end"
+                  font-size="10" fill="var(--color-text-muted, #78716c)">${tk.label}</text>
+          `)}
+          ${m.markers.map(k => svg`
+            <line x1=${k.x} y1=${m.plot.y} x2=${k.x} y2=${m.plot.y + m.plot.h}
+                  stroke="var(--clin-guide, #0000001c)" stroke-width="1" stroke-dasharray="1 3"></line>
+          `)}
+          ${m.linePath ? svg`
+            <path d=${m.linePath} fill="none" stroke="var(--clin-sub-ink, #44556A)" stroke-width="1.5"
+                  stroke-linejoin="round" stroke-linecap="round"></path>
+          ` : ''}
+          ${m.markers.map(k => svg`
+            <rect x=${k.x - s / 2} y=${k.y - s / 2} width=${s} height=${s}
+                  fill=${k.baseline ? 'var(--clin-card-bg, #ffffff)' : 'var(--clin-sub-ink, #44556A)'}
+                  stroke="var(--clin-sub-ink, #44556A)" stroke-width=${k.baseline ? 1.5 : 0}></rect>
+          `)}
+          ${m.xTicks.map(tk => svg`
+            <text x=${tk.x} y=${m.plot.y + m.plot.h + 15} text-anchor="middle"
+                  font-size="10" fill="var(--color-text-muted, #78716c)">${tk.label}</text>
+          `)}
+        </svg>
+      </div>
     `;
   }
 

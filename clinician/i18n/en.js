@@ -148,6 +148,8 @@ export const en = {
   'chart.baseline':       'First measurement',
   'chart.alerts':         { one: '1 alert', other: '{n} alerts' },
   'chart.aria':           'Trajectory chart: {title}',
+  'chart.subscales':      'Subscales ({n})',
+  'chart.subAria':        'Trajectory of the {label} subscale: {values}',
   'chart.date':           'Date',
   'chart.score':          'Score',
   'chart.category':       'Interpretation',

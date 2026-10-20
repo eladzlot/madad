@@ -59,6 +59,15 @@ export const clinicianCss = /* css */ `
     --clin-grid:      #00000014;
     --clin-cutoff:    #B45309;
 
+    /* Subscale small multiples under a trajectory chart: a faint panel of
+       white tiles. The subscale line is slate, not the brand teal, and is
+       thinner with square markers, so it reads as a breakdown of the total by
+       lightness and shape as well as hue. */
+    --clin-subs-bg:     #F8F9FB;
+    --clin-tile-border: #E3E7ED;
+    --clin-sub-ink:     #44556A;
+    --clin-guide:       #0000001C;
+
     /* Session-detail answer rows and alert pills — the PDF report's colours
        (src/pdf/report.js HIGHLIGHT_* / PILL_*), so screen and paper agree. */
     --clin-risk-high-bg:      #FEF8F8;
@@ -82,6 +91,11 @@ export const clinicianCss = /* css */ `
       --clin-card-bg: #161b22;
       --clin-grid:    #ffffff1f;
       --clin-cutoff:  #E8A33D;
+
+      --clin-subs-bg:     #12171d;
+      --clin-tile-border: #2a3139;
+      --clin-sub-ink:     #AAB6C3;
+      --clin-guide:       #ffffff22;
 
       --clin-risk-high-bg:     #2d1515;
       --clin-risk-high-fg:     #F09A9A;

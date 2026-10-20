@@ -12,6 +12,16 @@ export function linearScale(domainMax, rangeBottom, rangeTop) {
 }
 
 /**
+ * Linear y scale mapping [domainMin, domainMax] onto [rangeBottom, rangeTop],
+ * for an axis that starts at the instrument's minimum rather than at 0.
+ */
+export function rangeScale(domainMin, domainMax, rangeBottom, rangeTop) {
+  const span = rangeBottom - rangeTop;
+  const d = domainMax - domainMin || 1;
+  return (v) => rangeBottom - ((v - domainMin) / d) * span;
+}
+
+/**
  * Time x scale over an explicit [domainStart, domainEnd] onto
  * [rangeStart, rangeEnd] (LTR — older on the left, D-10).
  */
@@ -77,4 +87,25 @@ export function niceMax(max) {
   const ticks = yTickValues(max);
   const step = ticks.length > 1 ? ticks[1] - ticks[0] : 1;
   return Math.ceil(max / step) * step;
+}
+
+/**
+ * Tick values for a [min, max] axis. Both ends are always labelled — they are
+ * the instrument's real floor and ceiling. Between them sit the multiples of
+ * a 1/2/5×10ⁿ step (3–7 ticks over the span), minus any within half a step
+ * of an end, where its label would crowd the end's.
+ * `sparse` returns the two ends only (subscale small multiples).
+ */
+export function rangeTickValues(min, max, { sparse = false } = {}) {
+  if (!(max > min)) return [min];
+  if (sparse) return [min, max];
+  const span = max - min;
+  const step = yTickValues(span).length > 1 ? yTickValues(span)[1] : span;
+  const ticks = [min];
+  for (let v = Math.ceil(min / step) * step; v < max; v += step) {
+    const r = Math.round(v * 100) / 100;
+    if (r - min > step / 2 && max - r > step / 2) ticks.push(r);
+  }
+  ticks.push(max);
+  return ticks;
 }

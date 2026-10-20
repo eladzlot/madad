@@ -125,7 +125,7 @@ Clinician-side surfaces (`composer/`, `aggregate/`, `help/`) are separate Vite e
 Clinician drops Madad PDFs in and gets per-instrument trajectory charts. Stateless, in-browser only. `docs/AGGREGATE_SPEC.md`; envelope contract in `shared/pdf/envelope-schema.js`.
 
 - Upload list with per-file status, zero-dep `data.json` extraction (`parse-pdf.js`), pid filter, raw-data list
-- Charts: severity bands, cutoff lines, session window, shared x-domain across instruments
+- Charts: y-axis fitted to each instrument's own range (`shared/config/score-range.js`), severity bands at 45% opacity, cutoff lines, session window, shared x-domain across instruments, subscale small multiples under each chart (toggle, closed by default)
 - Tooltips, keyboard navigation, session detail panel, view-as-table
 - PNG/SVG export
 - Visual refresh + shared clinician shell (`clinician/components/clinician-nav.js`)

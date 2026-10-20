@@ -2,7 +2,7 @@
 // Every layout rule the SVG component relies on is pinned here as data.
 
 import { describe, it, expect } from 'vitest';
-import { linearScale, timeScale, paddedTimeDomain, yTickValues, niceMax } from './scales.js';
+import { linearScale, rangeScale, timeScale, paddedTimeDomain, yTickValues, rangeTickValues, niceMax } from './scales.js';
 import { buildChartModel, chartDims, DIMS, MIN_SCALE, X_INSET, axisDateFormat, fullDateFormat } from './chart-model.js';
 
 // UTC formatter so tests are timezone-independent.
@@ -425,3 +425,61 @@ describe('date labels by UI language', () => {
     expect(fullDateFormat('en', 'en-GB').format(d)).toBe('3 Aug 2026');
   });
 });
+
+// ── score ranges (axis fitted to the instrument's own scale) ─────────────────
+
+describe('rangeScale / rangeTickValues', () => {
+  it('maps the range floor to the bottom and its ceiling to the top', () => {
+    const y = rangeScale(17, 85, 270, 18);
+    expect(y(17)).toBe(270);
+    expect(y(85)).toBe(18);
+  });
+
+  it('always labels both ends, with round steps between that keep clear of them', () => {
+    expect(rangeTickValues(12, 60)).toEqual([12, 20, 30, 40, 50, 60]);
+    expect(rangeTickValues(9, 63)).toEqual([9, 20, 30, 40, 50, 63]);
+    expect(rangeTickValues(0, 27)).toEqual([0, 5, 10, 15, 20, 27]);
+  });
+
+  it('sparse ticks are the two ends only', () => {
+    expect(rangeTickValues(5, 25, { sparse: true })).toEqual([5, 25]);
+  });
+});
+
+describe('buildChartModel — range', () => {
+  const pts = [pt('2026-01-01', 52), pt('2026-01-08', 40)];
+  const bands = { type: 'severity', ranges: [{ min: 17, max: 27, label: 'a' }, { min: 28, max: 85, label: 'b' }] };
+
+  it('spans the instrument range when it is a real ceiling', () => {
+    const m = model(pts, { range: [17, 85], ceiling: true });
+    expect([m.yMin, m.yMax]).toEqual([17, 85]);
+    expect(m.yTicks[0].label).toBe('17');
+    expect(m.yTicks.at(-1).label).toBe('85');
+    expect(m.yTicks[0].y).toBe(m.plot.y + m.plot.h);
+  });
+
+  it('starts at the floor but fits the top to the data when the ceiling is unreachable', () => {
+    const m = model([pt('2026-01-01', 30), pt('2026-01-08', 12)], { range: [0, 220], ceiling: false });
+    expect(m.yMin).toBe(0);
+    expect(m.yMax).toBeLessThan(220);
+    expect(m.yMax).toBeGreaterThanOrEqual(30);
+  });
+
+  it('the lowest band starts at the axis floor, not at 0', () => {
+    const m = model(pts, { range: [17, 85], ceiling: true, interpretations: bands });
+    const lowest = m.bands[0];
+    expect(lowest.y + lowest.h).toBe(m.plot.y + m.plot.h);
+  });
+
+  it('widens to keep an out-of-range score on the chart', () => {
+    const m = model([pt('2026-01-01', 3)], { range: [5, 25], ceiling: true });
+    expect(m.yMin).toBe(3);
+  });
+
+  it('without a range keeps the 0-based axis', () => {
+    const m = model(pts);
+    expect(m.yMin).toBe(0);
+    expect(m.yTicks[0].label).toBe('0');
+  });
+});
+

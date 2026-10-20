@@ -378,3 +378,50 @@ describe('trajectory-chart — view as table', () => {
     expect(events[1]).toEqual({ sessionId: 0, sessionKey: 'phq9', questionnaireId: 'phq9' });
   });
 });
+
+describe('trajectory-chart — subscale small multiples (§5.1)', () => {
+  const ius = {
+    id: 'ius12',
+    defaultOptionSetId: 's',
+    optionSets: { s: [1, 2, 3, 4, 5].map(v => ({ label: String(v), value: v })) },
+    items: ['1', '2', '3', '4'].map(id => ({ id, type: 'select', text: id })),
+    scoring: { method: 'subscales', subscales: { pro: ['1', '2', '3'], inh: ['4'] } },
+    subscaleLabels: { pro: 'מקדימה', inh: 'מעכבת' },
+  };
+  const withSubs = () => pts(3).map((p, i) => ({ ...p, total: 10 - i, subscales: { pro: 8 - i, inh: 2 } }));
+
+  it('offers a closed toggle when the points carry subscales, and none otherwise', async () => {
+    const el = await makeEl({ series: series(withSubs()), questionnaire: ius });
+    const toggle = el.shadowRoot.querySelector('.subs-toggle');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle.textContent).toContain('(2)');
+    expect(el.shadowRoot.querySelector('.subs')).toBeNull();
+
+    const plain = await makeEl({ series: series(pts(3)) });
+    expect(plain.shadowRoot.querySelector('.subs-toggle')).toBeNull();
+  });
+
+  it('opens one tile per subscale, in config order, each labelled with its range', async () => {
+    const el = await makeEl({ series: series(withSubs()), questionnaire: ius });
+    el.shadowRoot.querySelector('.subs-toggle').click();
+    await el.updateComplete;
+    const tiles = [...el.shadowRoot.querySelectorAll('.tile')];
+    expect(tiles).toHaveLength(2);
+    expect(tiles[0].querySelector('.tile-head').textContent).toContain('מקדימה');
+    expect(tiles[0].querySelector('.range').textContent).toBe('3–15');
+    expect(tiles[1].querySelector('.range').textContent).toBe('1–5');
+    // Sparse axis: floor and ceiling only; one square marker per session.
+    const labels = [...tiles[0].querySelectorAll('svg text')].map(n => n.textContent);
+    expect(labels).toContain('3');
+    expect(labels).toContain('15');
+    expect(tiles[0].querySelectorAll('rect')).toHaveLength(3);
+  });
+
+  it('fits the main chart y-axis to the instrument range', async () => {
+    const el = await makeEl({ series: series(withSubs()), questionnaire: ius });
+    const yLabels = [...el.shadowRoot.querySelectorAll('svg')[0].querySelectorAll('text')].map(n => n.textContent);
+    expect(yLabels).toContain('4');
+    expect(yLabels).toContain('20');
+    expect(yLabels).not.toContain('0');
+  });
+});

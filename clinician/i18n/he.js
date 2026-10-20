@@ -162,6 +162,8 @@ export const he = {
   'chart.baseline':       'מדידה ראשונה',
   'chart.alerts':         { one: 'התראה אחת', other: '{n} התראות' },
   'chart.aria':           'גרף מהלך: {title}',
+  'chart.subscales':      'תתי-סולמות ({n})',
+  'chart.subAria':        'גרף מהלך של תת-הסולם {label}: {values}',
   'chart.date':           'תאריך',
   'chart.score':          'ציון',
   'chart.category':       'פירוש',

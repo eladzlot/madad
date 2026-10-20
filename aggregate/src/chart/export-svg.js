@@ -18,7 +18,7 @@
 
 import { t, currentLang } from '../../../clinician/i18n/index.js';
 import { LANGS } from '../../../shared/i18n/core.js';
-import { buildChartModel, axisDateFormat, fullDateFormat } from './chart-model.js';
+import { buildChartModel, totalRangeOptions, axisDateFormat, fullDateFormat, BAND_OPACITY } from './chart-model.js';
 
 // Logical size 800×500 → PNG 1600×1000 at 2× density (§6).
 export const EXPORT_DIMS = { width: 800, height: 500 };
@@ -95,6 +95,7 @@ export function buildExportSvg({ series, questionnaire, domain, pid = null, now 
     dims: CHART_DIMS,
     dir,
     formatDate: axisDateFormat(currentLang(), locale()),
+    ...totalRangeOptions(questionnaire),
   });
 
   const dates = series.points.map(p => p.date);
@@ -127,7 +128,7 @@ export function buildExportSvg({ series, questionnaire, domain, pid = null, now 
 
   const chart = [
     ...m.bands.map(b => [
-      `<rect x="${m.plot.x}" y="${b.y}" width="${m.plot.w}" height="${b.h}" fill="${b.fill}"></rect>`,
+      `<rect x="${m.plot.x}" y="${b.y}" width="${m.plot.w}" height="${b.h}" fill="${b.fill}" fill-opacity="${BAND_OPACITY}"></rect>`,
       `<text x="${b.labelX}" y="${b.y + 11}" text-anchor="${b.labelAnchor}" direction="${dir}" font-size="9" fill="${C.muted}">${esc(b.label)}</text>`,
     ].join('')),
     ...m.yTicks.map(t => [
