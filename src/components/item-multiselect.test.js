@@ -60,6 +60,21 @@ describe('rendering', () => {
     const el = await makeEl({ selected: [1] });
     expect(el.shadowRoot.querySelector('.submit-btn').textContent.trim()).toBe('המשך');
   });
+
+  it('skippable by default: submit is enabled with nothing checked', async () => {
+    const el = await makeEl();
+    expect(el.shadowRoot.querySelector('.submit-btn').disabled).toBe(false);
+  });
+
+  it('required: submit says "המשך" and stays disabled until something is checked', async () => {
+    const el = await makeEl({ item: { ...item, required: true } });
+    const btn = () => el.shadowRoot.querySelector('.submit-btn');
+    expect(btn().textContent.trim()).toBe('המשך');
+    expect(btn().disabled).toBe(true);
+    optionBtns(el)[1].click();
+    await el.updateComplete;
+    expect(btn().disabled).toBe(false);
+  });
 });
 
 // ─── Selected state ───────────────────────────────────────────────────────────

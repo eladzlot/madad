@@ -8,7 +8,9 @@ import { classMap } from 'lit/directives/class-map.js';
  *
  * Renders a multi-choice question as a checkbox list.
  * Options are positional — answer is an array of 1-based indices.
- * Zero selections is a valid answer. Skippable by default.
+ * Zero selections is a valid answer. Skippable by default; with
+ * required: true the submit button stays disabled until something is checked
+ * (the controller's canAdvance enforces the same rule).
  * Does NOT auto-advance — requires explicit submit.
  *
  * Properties:
@@ -159,7 +161,12 @@ export class ItemMultiselect extends LitElement {
       transition: background var(--transition-fast);
     }
 
-    .submit-btn:hover {
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .submit-btn:not(:disabled):hover {
       background: var(--color-primary-hover);
     }
 
@@ -225,7 +232,9 @@ export class ItemMultiselect extends LitElement {
 
   render() {
     if (!this.item) return html``;
-    const { text, options = [] } = this.item;
+    const { text, options = [], required } = this.item;
+    const isRequired = required === true;  // multiselect items are skippable by default
+    const none = this._checked.length === 0;
 
     return html`
       <p class="question">${text}</p>
@@ -251,8 +260,8 @@ export class ItemMultiselect extends LitElement {
           `;
         })}
       </ul>
-      <button class="submit-btn" @click=${this._submit}>
-        ${this._checked.length > 0 ? t('item.continue') : t('item.continueNoSelection')}
+      <button class="submit-btn" ?disabled=${isRequired && none} @click=${this._submit}>
+        ${isRequired || !none ? t('item.continue') : t('item.continueNoSelection')}
       </button>
     `;
   }
