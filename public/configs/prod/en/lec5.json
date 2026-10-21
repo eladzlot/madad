@@ -1,0 +1,491 @@
+{
+  "id": "lec5",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "lec5",
+      "title": "Life Events Checklist for DSM-5 (LEC-5)",
+      "description": "Checklist of 17 kinds of difficult or stressful events; for each, the patient marks whether it happened to them, they witnessed it, learned about it, met it as part of their job, is not sure, or it does not apply. Not scored — used to identify an index event before the PCL-5.",
+      "keywords": [
+        "טראומה",
+        "אירועי חיים",
+        "אירועים טראומטיים",
+        "חשיפה",
+        "אירוע מכונן",
+        "LEC",
+        "LEC-5",
+        "PTSD",
+        "trauma",
+        "trauma exposure",
+        "life events"
+      ],
+      "meta": {
+        "domains": [
+          "trauma"
+        ],
+        "type": "screener",
+        "populations": [
+          "adult"
+        ],
+        "tags": [
+          "trauma exposure"
+        ],
+        "source": "Weathers, Blake, Schnurr, Kaloupek, Marx & Keane (2013), The Life Events Checklist for DSM-5 (LEC-5) – Standard, National Center for PTSD; public domain. English wording verbatim from the standard self-report form (version 12 April 2018), ptsd.va.gov; \"to the right\" dropped from the instructions because the app shows a checkbox list, not a grid."
+      },
+      "items": [
+        {
+          "id": "intro",
+          "type": "instructions",
+          "text": "Listed below are a number of difficult or stressful things that sometimes happen to people. For each event check one or more of the boxes to indicate that: (a) it happened to you personally; (b) you witnessed it happen to someone else; (c) you learned about it happening to a close family member or close friend; (d) you were exposed to it as part of your job (for example, paramedic, police, military, or other first responder); (e) you're not sure if it fits; or (f) it doesn't apply to you."
+        },
+        {
+          "id": "intro2",
+          "type": "instructions",
+          "text": "Be sure to consider your entire life (growing up as well as adulthood) as you go through the list of events."
+        },
+        {
+          "id": "1",
+          "type": "multiselect",
+          "required": true,
+          "text": "Natural disaster (for example, flood, hurricane, tornado, earthquake)",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "type": "multiselect",
+          "required": true,
+          "text": "Fire or explosion",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "type": "multiselect",
+          "required": true,
+          "text": "Transportation accident (for example, car accident, boat accident, train wreck, plane crash)",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "type": "multiselect",
+          "required": true,
+          "text": "Serious accident at work, home, or during recreational activity",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "type": "multiselect",
+          "required": true,
+          "text": "Exposure to toxic substance (for example, dangerous chemicals, radiation)",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "6",
+          "type": "multiselect",
+          "required": true,
+          "text": "Physical assault (for example, being attacked, hit, slapped, kicked, beaten up)",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "7",
+          "type": "multiselect",
+          "required": true,
+          "text": "Assault with a weapon (for example, being shot, stabbed, threatened with a knife, gun, bomb)",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "8",
+          "type": "multiselect",
+          "required": true,
+          "text": "Sexual assault (rape, attempted rape, made to perform any type of sexual act through force or threat of harm)",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "9",
+          "type": "multiselect",
+          "required": true,
+          "text": "Other unwanted or uncomfortable sexual experience",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "10",
+          "type": "multiselect",
+          "required": true,
+          "text": "Combat or exposure to a war-zone (in the military or as a civilian)",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "11",
+          "type": "multiselect",
+          "required": true,
+          "text": "Captivity (for example, being kidnapped, abducted, held hostage, prisoner of war)",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "12",
+          "type": "multiselect",
+          "required": true,
+          "text": "Life-threatening illness or injury",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "13",
+          "type": "multiselect",
+          "required": true,
+          "text": "Severe human suffering",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "14",
+          "type": "multiselect",
+          "required": true,
+          "text": "Sudden violent death (for example, homicide, suicide)",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "15",
+          "type": "multiselect",
+          "required": true,
+          "text": "Sudden accidental death",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "16",
+          "type": "multiselect",
+          "required": true,
+          "text": "Serious injury, harm, or death you caused to someone else",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        },
+        {
+          "id": "17",
+          "type": "multiselect",
+          "required": true,
+          "text": "Any other very stressful event or experience",
+          "options": [
+            {
+              "label": "Happened to me"
+            },
+            {
+              "label": "Witnessed it"
+            },
+            {
+              "label": "Learned about it"
+            },
+            {
+              "label": "Part of my job"
+            },
+            {
+              "label": "Not sure"
+            },
+            {
+              "label": "Doesn't apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

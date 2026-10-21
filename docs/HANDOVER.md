@@ -261,6 +261,7 @@ of git; never relocate them somewhere tracked.
 | `pcl5_8` | שאלון פוסט-טראומה מקוצר בן 8 פריטים (PCL-5) | Cluster-derived short form (items 1, 4, 6, 7, 9, 12, 18, 19); sum 0–32; screening cutoff 19; warning alert (Price et al., 2016) |
 | `ptci` | שאלון קוגניציות פוסט-טראומטיות, גרסה מלאה (PTCI) | 36 items, 33 scored — fillers 13/32/34 in `scoring.exclude`; 3 subscales (mean); validated Hebrew (Daie-Gabai et al., 2011) |
 | `ptci9` | שאלון קוגניציות פוסט-טראומטיות מקוצר (PTCI-9) | Items 1, 7, 22, 23, 25, 27, 31, 33, 36 (Wells et al., 2019); 3 subscales of 3 (mean); Hebrew from the validated PTCI |
+| `lec5` | רשימת אירועי חיים (LEC-5) | 17 trauma-exposure events, each a required multiselect (happened / witnessed / learned / job / not sure / n.a.); not scored; public domain; English file |
 | `tesi_prr` | סקר אירועים טראומטיים — דיווח הורי (TESI-PRR) | Parent report, early childhood; score = number of event types endorsed (custom formula), with conditional follow-ups per event; English file |
 | `stss` | שאלון סטרס טראומטי משני (STSS) | Secondary traumatic stress in clinicians; 3 sum subscales; cutoff 38 (Bride 2007); warning alert; unvalidated Hebrew; © Bride, free non-commercial |
 

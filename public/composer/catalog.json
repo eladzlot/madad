@@ -944,6 +944,62 @@
       }
     },
     {
+      "id": "lec5",
+      "kind": "questionnaire",
+      "title": "רשימת אירועי חיים (LEC-5)",
+      "description": "רשימת 17 סוגי אירועים קשים או מלחיצים; לכל אירוע המטופל מסמן אם קרה לו, אם היה עד, אם קרה לקרוב, אם נחשף אליו בעבודה, אם אינו בטוח או שאינו…",
+      "keywords": [
+        "טראומה",
+        "אירועי חיים",
+        "אירועים טראומטיים",
+        "חשיפה",
+        "אירוע מכונן",
+        "LEC",
+        "LEC-5",
+        "PTSD",
+        "trauma",
+        "trauma exposure",
+        "life events"
+      ],
+      "itemCount": 17,
+      "estMinutes": 4,
+      "hasConditional": false,
+      "domains": [
+        "trauma"
+      ],
+      "type": "screener",
+      "populations": [
+        "adult"
+      ],
+      "tags": [
+        "trauma exposure"
+      ],
+      "featured": false,
+      "languages": [
+        "he",
+        "en"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Life Events Checklist for DSM-5 (LEC-5)",
+          "description": "Checklist of 17 kinds of difficult or stressful events; for each, the patient marks whether it happened to them, they witnessed it, learned…",
+          "keywords": [
+            "טראומה",
+            "אירועי חיים",
+            "אירועים טראומטיים",
+            "חשיפה",
+            "אירוע מכונן",
+            "LEC",
+            "LEC-5",
+            "PTSD",
+            "trauma",
+            "trauma exposure",
+            "life events"
+          ]
+        }
+      }
+    },
+    {
       "id": "mgh_hps",
       "kind": "questionnaire",
       "title": "סולם תלישת שיער (MGH-HPS)",
