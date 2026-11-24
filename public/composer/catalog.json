@@ -2416,6 +2416,103 @@
       }
     },
     {
+      "id": "up_other_emotion",
+      "kind": "questionnaire",
+      "title": "סולם רגשות אחרים (הפרוטוקול המאוחד)",
+      "description": "סולם בן 5 פריטים מהפרוטוקול המאוחד להערכת התדירות, העוצמה והפגיעה התפקודית של רגש שהמטופל בוחר (כמו כעס, בושה או אשמה) בשבוע האחרון.",
+      "keywords": [
+        "רגשות אחרים",
+        "כעס",
+        "בושה",
+        "אשמה",
+        "פרוטוקול מאוחד",
+        "Unified Protocol",
+        "UP",
+        "transdiagnostic"
+      ],
+      "itemCount": 6,
+      "estMinutes": 1,
+      "hasConditional": false,
+      "domains": [
+        "emotion_regulation",
+        "functioning"
+      ],
+      "type": "severity",
+      "populations": [
+        "adult"
+      ],
+      "tags": [
+        "UP"
+      ],
+      "featured": false,
+      "languages": [
+        "he",
+        "en"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Other Emotion Scale (Unified Protocol)",
+          "description": "A 5-item Unified Protocol scale rating the frequency, intensity and functional impairment of a patient-chosen emotion (e.g. anger, shame,…",
+          "keywords": [
+            "other emotion",
+            "anger",
+            "shame",
+            "guilt",
+            "Unified Protocol",
+            "UP",
+            "transdiagnostic"
+          ]
+        }
+      }
+    },
+    {
+      "id": "up_positive_emotion",
+      "kind": "questionnaire",
+      "title": "סולם רגשות חיוביים (הפרוטוקול המאוחד)",
+      "description": "סולם בן 5 פריטים מהפרוטוקול המאוחד להערכת התדירות והעוצמה של רגשות חיוביים בשבוע האחרון ותרומתם לתפקוד ולקשרים; ציון גבוה מציין יותר רגשות…",
+      "keywords": [
+        "רגשות חיוביים",
+        "שמחה",
+        "הנאה",
+        "פרוטוקול מאוחד",
+        "Unified Protocol",
+        "UP",
+        "positive emotion"
+      ],
+      "itemCount": 5,
+      "estMinutes": 1,
+      "hasConditional": false,
+      "domains": [
+        "emotion_regulation",
+        "functioning"
+      ],
+      "type": "severity",
+      "populations": [
+        "adult"
+      ],
+      "tags": [
+        "UP"
+      ],
+      "featured": false,
+      "languages": [
+        "he",
+        "en"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Positive Emotion Scale (Unified Protocol)",
+          "description": "A 5-item Unified Protocol scale rating the frequency and intensity of positive emotions over the past week and how they enhance functioning…",
+          "keywords": [
+            "positive emotion",
+            "positive affect",
+            "joy",
+            "Unified Protocol",
+            "UP"
+          ]
+        }
+      }
+    },
+    {
       "id": "wai6",
       "kind": "questionnaire",
       "title": "שאלון ברית טיפולית (WAI-6)",

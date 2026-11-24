@@ -1,0 +1,178 @@
+{
+  "id": "up_positive_emotion",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "up_positive_emotion",
+      "meta": {
+        "domains": [
+          "emotion_regulation",
+          "functioning"
+        ],
+        "type": "severity",
+        "populations": [
+          "adult"
+        ],
+        "tags": [
+          "UP"
+        ],
+        "source": "Barlow, Sauer-Zavala, Farchione et al. (2018), Unified Protocol for Transdiagnostic Treatment of Emotional Disorders, Workbook 2nd ed., Form 3.4 (© Oxford University Press)"
+      },
+      "title": "Positive Emotion Scale (Unified Protocol)",
+      "description": "A 5-item Unified Protocol scale rating the frequency and intensity of positive emotions over the past week and how they enhance functioning and relationships; higher scores mean more positive emotion.",
+      "keywords": [
+        "positive emotion",
+        "positive affect",
+        "joy",
+        "Unified Protocol",
+        "UP"
+      ],
+      "items": [
+        {
+          "id": "intro",
+          "type": "instructions",
+          "text": "The following items ask about positive emotions. For each item, choose the answer that best describes your experience over the past week."
+        },
+        {
+          "id": "1",
+          "type": "select",
+          "text": "In the past week, how often have you felt positive emotions (happiness, excitement, joy, etc.)?",
+          "options": [
+            {
+              "label": "No positive emotions in the past week.",
+              "value": 0
+            },
+            {
+              "label": "Infrequent positive emotions — Felt positive emotions a few times.",
+              "value": 1
+            },
+            {
+              "label": "Occasional positive emotions — Felt positive emotions as much of the time as not.",
+              "value": 2
+            },
+            {
+              "label": "Frequent positive emotions — Felt positive emotions most of the time.",
+              "value": 3
+            },
+            {
+              "label": "Constant positive emotions — Felt positive emotions all of the time.",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "type": "select",
+          "text": "In the past week, when you have felt positive emotions, how intense were these feelings?",
+          "options": [
+            {
+              "label": "Little or None — Positive emotions were absent or barely noticeable.",
+              "value": 0
+            },
+            {
+              "label": "Mild — Positive emotions were at a low level.",
+              "value": 1
+            },
+            {
+              "label": "Good — Positive emotions were strong at times.",
+              "value": 2
+            },
+            {
+              "label": "Great — Positive emotions were strong much of the time.",
+              "value": 3
+            },
+            {
+              "label": "Excellent — Positive emotions were strong most of the time.",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "type": "select",
+          "text": "In the past week, how often did you engage in or maintain interest in activities because of positive emotions?",
+          "options": [
+            {
+              "label": "None — I had difficulty engaging in or being interested in activities that I normally enjoy because of minimal positive emotion.",
+              "value": 0
+            },
+            {
+              "label": "Infrequent — I engaged in or maintained interest in activities because of positive emotion a few times.",
+              "value": 1
+            },
+            {
+              "label": "Occasional — I engaged in or maintained interest in activities because of positive emotions some of the time. My lifestyle includes a few activities that I enjoy.",
+              "value": 2
+            },
+            {
+              "label": "Frequent — I frequently engage in or maintain interest in activities because of positive emotions. I have made significant changes in my lifestyle to include activities that I enjoy.",
+              "value": 3
+            },
+            {
+              "label": "All the Time — Positive emotions help me to engage in or maintain interest in nearly all of my activities. My lifestyle reflects the activities that I enjoy the most.",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "type": "select",
+          "text": "In the past week, how much did your positive emotions enhance your ability to do the things you needed to do at work, at school, or at home?",
+          "options": [
+            {
+              "label": "None — No enhancement at work/home/school from positive emotions.",
+              "value": 0
+            },
+            {
+              "label": "Mild — My positive emotions have enhanced some aspects of work/home/school.",
+              "value": 1
+            },
+            {
+              "label": "Good — My positive emotions definitely enhance enjoyment in my tasks.",
+              "value": 2
+            },
+            {
+              "label": "Great — My positive emotions have really changed my ability to get things done for the better.",
+              "value": 3
+            },
+            {
+              "label": "Excellent — My positive emotions have improved my quality of life in the best possible way.",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "type": "select",
+          "text": "In the past week, how much have positive emotions enhanced your social life and relationships?",
+          "options": [
+            {
+              "label": "None — My positive emotions have not affected my relationships.",
+              "value": 0
+            },
+            {
+              "label": "Mild — My positive emotions slightly enhance my relationships.",
+              "value": 1
+            },
+            {
+              "label": "Good — I have experienced some enhancement in my social life due to positive emotions. I have noticed that I enjoy my relationships more and participate in more social interactions.",
+              "value": 2
+            },
+            {
+              "label": "Great — My friendships and other relationships have improved a lot because of my positive emotions. I enjoy social activities and socialize frequently.",
+              "value": 3
+            },
+            {
+              "label": "Excellent — My positive emotions have completely enhanced my social activities. All of my relationships have improved. My family life is positive.",
+              "value": 4
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "method": "sum"
+      },
+      "alerts": []
+    }
+  ]
+}

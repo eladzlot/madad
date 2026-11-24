@@ -1,0 +1,186 @@
+{
+  "id": "up_other_emotion",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "up_other_emotion",
+      "meta": {
+        "domains": [
+          "emotion_regulation",
+          "functioning"
+        ],
+        "type": "severity",
+        "populations": [
+          "adult"
+        ],
+        "tags": [
+          "UP"
+        ],
+        "source": "Barlow, Sauer-Zavala, Farchione et al. (2018), Unified Protocol for Transdiagnostic Treatment of Emotional Disorders, Workbook 2nd ed., Form 3.3 (© Oxford University Press) — blanks replaced with “the emotion you chose”"
+      },
+      "title": "Other Emotion Scale (Unified Protocol)",
+      "description": "A 5-item Unified Protocol scale rating the frequency, intensity and functional impairment of a patient-chosen emotion (e.g. anger, shame, guilt) over the past week.",
+      "keywords": [
+        "other emotion",
+        "anger",
+        "shame",
+        "guilt",
+        "Unified Protocol",
+        "UP",
+        "transdiagnostic"
+      ],
+      "items": [
+        {
+          "id": "intro",
+          "type": "instructions",
+          "text": "Identify an emotional experience that you’ve been struggling with (e.g., anger, shame, jealousy). For each item, choose the answer that best describes your experience with that emotion over the past week."
+        },
+        {
+          "id": "emotion",
+          "type": "text",
+          "text": "Which emotion did you choose?",
+          "required": true
+        },
+        {
+          "id": "1",
+          "type": "select",
+          "text": "In the past week, how often have you felt the emotion you chose?",
+          "options": [
+            {
+              "label": "No — I did not feel this emotion in the past week.",
+              "value": 0
+            },
+            {
+              "label": "Infrequent — I felt this emotion a few times.",
+              "value": 1
+            },
+            {
+              "label": "Occasional — I felt this emotion as much of the time as not.",
+              "value": 2
+            },
+            {
+              "label": "Frequent — I felt this emotion most of the time.",
+              "value": 3
+            },
+            {
+              "label": "Constant — I felt this emotion all of the time.",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "type": "select",
+          "text": "In the past week, when you have felt the emotion you chose, how intense or severe was it?",
+          "options": [
+            {
+              "label": "Little or None — This emotion was absent or barely noticeable.",
+              "value": 0
+            },
+            {
+              "label": "Mild — This emotion was at a low level.",
+              "value": 1
+            },
+            {
+              "label": "Moderate — This emotion was intense at times.",
+              "value": 2
+            },
+            {
+              "label": "Severe — This emotion was intense much of the time.",
+              "value": 3
+            },
+            {
+              "label": "Extreme — This emotion was overwhelming.",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "type": "select",
+          "text": "In the past week, how often did you have difficulty engaging in or being interested in activities you normally enjoy because of the emotion you chose?",
+          "options": [
+            {
+              "label": "None — I had no difficulty engaging in or being interested in activities that I normally enjoy because of this emotion.",
+              "value": 0
+            },
+            {
+              "label": "Infrequent — A few times I had difficulty engaging in or being interested in activities that I normally enjoy because of this emotion. My lifestyle was not affected.",
+              "value": 1
+            },
+            {
+              "label": "Occasional — I had some difficulty engaging in or being interested in activities that I normally enjoy because of this emotion. My lifestyle has only changed in minor ways.",
+              "value": 2
+            },
+            {
+              "label": "Frequent — I have considerable difficulty engaging in or being interested in activities that I normally enjoy because of this emotion. I have made significant changes in my lifestyle because of being unable to become interested in activities I used to enjoy.",
+              "value": 3
+            },
+            {
+              "label": "All the Time — I have been unable to participate in or be interested in activities that I normally enjoy because of this emotion. My lifestyle has been extensively affected and I no longer do things that I used to enjoy.",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "type": "select",
+          "text": "In the past week, how much did the emotion you chose interfere with your ability to do the things you needed to do at work, at school, or at home?",
+          "options": [
+            {
+              "label": "None — No interference at work/home/school from this emotion.",
+              "value": 0
+            },
+            {
+              "label": "Mild — This emotion has caused some interference at work/home/school. Things are more difficult, but everything that needs to be done is still getting done.",
+              "value": 1
+            },
+            {
+              "label": "Moderate — This emotion definitely interferes with tasks. Most things are still getting done, but few things are being done as well as in the past.",
+              "value": 2
+            },
+            {
+              "label": "Severe — This emotion has really changed my ability to get things done. Some tasks are still being done, but many things are not. My performance has definitely suffered.",
+              "value": 3
+            },
+            {
+              "label": "Extreme — This emotion has become incapacitating. I am unable to complete tasks and have had to leave school, have quit or been fired from my job, or have been unable to complete tasks at home and have faced consequences like bill collectors, eviction, etc.",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "type": "select",
+          "text": "In the past week, how much has the emotion you chose interfered with your social life and relationships?",
+          "options": [
+            {
+              "label": "None — This emotion doesn’t affect my relationships.",
+              "value": 0
+            },
+            {
+              "label": "Mild — This emotion slightly interferes with my relationships. Some of my friendships and other relationships have suffered, but, overall, my social life is still fulfilling.",
+              "value": 1
+            },
+            {
+              "label": "Moderate — I have experienced some interference with my social life, but I still have a few close relationships. I don’t spend as much time with others as in the past, but I still socialize sometimes.",
+              "value": 2
+            },
+            {
+              "label": "Severe — My friendships and other relationships have suffered a lot because of this emotion. I do not enjoy social activities. I socialize very little.",
+              "value": 3
+            },
+            {
+              "label": "Extreme — This emotion has completely disrupted my social activities. All of my relationships have suffered or ended. My family life is extremely strained.",
+              "value": 4
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "method": "sum"
+      },
+      "alerts": []
+    }
+  ]
+}
