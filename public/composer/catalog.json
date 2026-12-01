@@ -284,6 +284,54 @@
       }
     },
     {
+      "id": "cpss5",
+      "kind": "questionnaire",
+      "title": "שאלון פוסט-טראומה לילדים — דיווח עצמי (CPSS-SR-5)",
+      "description": "20 פריטי תסמיני PTSD לפי DSM-5 בסולם תדירות 0–4 ו-7 פריטי פגיעה תפקודית, בדיווח הילד/ה (גילאי 8–18).",
+      "keywords": [
+        "PTSD",
+        "טראומה",
+        "פוסט-טראומה",
+        "ילדים",
+        "מתבגרים",
+        "CPSS",
+        "CPSS-5",
+        "trauma",
+        "children"
+      ],
+      "itemCount": 29,
+      "estMinutes": 4,
+      "hasConditional": false,
+      "domains": [
+        "trauma"
+      ],
+      "type": "severity",
+      "populations": [
+        "child",
+        "adolescent"
+      ],
+      "tags": [],
+      "featured": false,
+      "languages": [
+        "he",
+        "en"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Child PTSD Symptom Scale for DSM-5 — Self-Report (CPSS-SR-5)",
+          "description": "20 DSM-5 PTSD symptom items rated 0–4 for frequency plus 7 yes/no functional impairment items, completed by the child (ages 8–18).",
+          "keywords": [
+            "PTSD",
+            "trauma",
+            "children",
+            "adolescents",
+            "CPSS",
+            "CPSS-5"
+          ]
+        }
+      }
+    },
+    {
       "id": "cpt_abc",
       "kind": "questionnaire",
       "title": "דף אמ\"ר (ABC)",

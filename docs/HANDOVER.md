@@ -263,6 +263,7 @@ of git; never relocate them somewhere tracked.
 | `ptci9` | שאלון קוגניציות פוסט-טראומטיות מקוצר (PTCI-9) | Items 1, 7, 22, 23, 25, 27, 31, 33, 36 (Wells et al., 2019); 3 subscales of 3 (mean); Hebrew from the validated PTCI |
 | `lec5` | רשימת אירועי חיים (LEC-5) | 17 trauma-exposure events, each a required multiselect (happened / witnessed / learned / job / not sure / n.a.); not scored; public domain; English file |
 | `tesi_prr` | סקר אירועים טראומטיים — דיווח הורי (TESI-PRR) | Parent report, early childhood; score = number of event types endorsed (custom formula), with conditional follow-ups per event; English file |
+| `cpss5` | שאלון פוסט-טראומה לילדים — דיווח עצמי (CPSS-SR-5) | Ages 8–18; 20 symptom items 0–4 in 4 sum subscales + 7 yes/no impairment items (unscored); severity bands (EPIS scoring sheet), cutoff 31 (Foa et al., 2018); critical alert on item 16, warning at ≥ 31; MOH Hebrew (Rachamim); English file |
 | `stss` | שאלון סטרס טראומטי משני (STSS) | Secondary traumatic stress in clinicians; 3 sum subscales; cutoff 38 (Bride 2007); warning alert; unvalidated Hebrew; © Bride, free non-commercial |
 
 **Psychosis / prodrome**

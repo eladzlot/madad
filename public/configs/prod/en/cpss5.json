@@ -1,0 +1,326 @@
+{
+  "id": "cpss5",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "cpss5",
+      "meta": {
+        "domains": [
+          "trauma"
+        ],
+        "type": "severity",
+        "populations": [
+          "child",
+          "adolescent"
+        ],
+        "source": "Foa, Asnaani, Zang, Capaldi & Yeh (2018) — English original, as distributed in the CPSS-V SR form and scoring sheet (EPIS Center, Penn State). Instructions adapted from 'circle the number' to 'choose the answer' for on-screen use."
+      },
+      "title": "Child PTSD Symptom Scale for DSM-5 — Self-Report (CPSS-SR-5)",
+      "description": "20 DSM-5 PTSD symptom items rated 0–4 for frequency plus 7 yes/no functional impairment items, completed by the child (ages 8–18).",
+      "keywords": [
+        "PTSD",
+        "trauma",
+        "children",
+        "adolescents",
+        "CPSS",
+        "CPSS-5"
+      ],
+      "defaultOptionSetId": "frequency_5",
+      "optionSets": {
+        "frequency_5": [
+          {
+            "label": "Not at all",
+            "value": 0
+          },
+          {
+            "label": "Once a week or less / a little",
+            "value": 1
+          },
+          {
+            "label": "2 to 3 times a week / somewhat",
+            "value": 2
+          },
+          {
+            "label": "4 to 5 times a week / a lot",
+            "value": 3
+          },
+          {
+            "label": "6 or more times a week / almost always",
+            "value": 4
+          }
+        ],
+        "yesno": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "intro",
+          "type": "instructions",
+          "text": "Sometimes scary or upsetting things happen to kids. It might be something like a car accident, getting beaten up, living through an earthquake, being robbed, being touched in a way you didn’t like, having a parent get hurt or killed, or some other very upsetting event."
+        },
+        {
+          "id": "event",
+          "type": "text",
+          "inputType": "multiline",
+          "text": "Please write down the scary or upsetting thing that bothers you the most when you think about it:"
+        },
+        {
+          "id": "when",
+          "type": "text",
+          "text": "When did it happen?"
+        },
+        {
+          "id": "intro_symptoms",
+          "type": "instructions",
+          "text": "These questions ask about how you feel about the upsetting thing you wrote down. Read each question carefully. Then choose the answer that best describes how often that problem has bothered you IN THE LAST MONTH."
+        },
+        {
+          "id": "1",
+          "type": "select",
+          "text": "Having upsetting thoughts or pictures about it that came into your head when you didn’t want them to"
+        },
+        {
+          "id": "2",
+          "type": "select",
+          "text": "Having bad dreams or nightmares"
+        },
+        {
+          "id": "3",
+          "type": "select",
+          "text": "Acting or feeling as if it was happening again (seeing or hearing something and feeling as if you are there again)"
+        },
+        {
+          "id": "4",
+          "type": "select",
+          "text": "Feeling upset when you remember what happened (for example, feeling scared, angry, sad, guilty, confused)"
+        },
+        {
+          "id": "5",
+          "type": "select",
+          "text": "Having feelings in your body when you remember what happened (for example, sweating, heart beating fast, stomach or head hurting)"
+        },
+        {
+          "id": "6",
+          "type": "select",
+          "text": "Trying not to think about it or have feelings about it"
+        },
+        {
+          "id": "7",
+          "type": "select",
+          "text": "Trying to stay away from anything that reminds you of what happened (for example, people, places, or conversations about it)"
+        },
+        {
+          "id": "8",
+          "type": "select",
+          "text": "Not being able to remember an important part of what happened"
+        },
+        {
+          "id": "9",
+          "type": "select",
+          "text": "Having bad thoughts about yourself, other people, or the world (for example, “I can’t do anything right”, “All people are bad”, “The world is a scary place”)"
+        },
+        {
+          "id": "10",
+          "type": "select",
+          "text": "Thinking that what happened is your fault (for example, “I should have known better”, “I shouldn’t have done that”, “I deserved it”)"
+        },
+        {
+          "id": "11",
+          "type": "select",
+          "text": "Having strong bad feelings (like fear, anger, guilt, or shame)"
+        },
+        {
+          "id": "12",
+          "type": "select",
+          "text": "Having much less interest in doing things you used to do"
+        },
+        {
+          "id": "13",
+          "type": "select",
+          "text": "Not feeling close to your friends or family or not wanting to be around them"
+        },
+        {
+          "id": "14",
+          "type": "select",
+          "text": "Trouble having good feelings (like happiness or love) or trouble having any feelings at all"
+        },
+        {
+          "id": "15",
+          "type": "select",
+          "text": "Getting angry easily (for example, yelling, hitting others, throwing things)"
+        },
+        {
+          "id": "16",
+          "type": "select",
+          "text": "Doing things that might hurt yourself (for example, taking drugs, drinking alcohol, running away, cutting yourself)"
+        },
+        {
+          "id": "17",
+          "type": "select",
+          "text": "Being very careful or on the lookout for danger (for example, checking to see who is around you and what is around you)"
+        },
+        {
+          "id": "18",
+          "type": "select",
+          "text": "Being jumpy or easily scared (for example, when someone walks up behind you, when you hear a loud noise)"
+        },
+        {
+          "id": "19",
+          "type": "select",
+          "text": "Having trouble paying attention (for example, losing track of a story on TV, forgetting what you read, unable to pay attention in class)"
+        },
+        {
+          "id": "20",
+          "type": "select",
+          "text": "Having trouble falling or staying asleep"
+        },
+        {
+          "id": "intro_impairment",
+          "type": "instructions",
+          "text": "Have the problems above been getting in the way of these parts of your life IN THE PAST MONTH?"
+        },
+        {
+          "id": "21",
+          "type": "binary",
+          "optionSetId": "yesno",
+          "text": "Fun things you want to do"
+        },
+        {
+          "id": "22",
+          "type": "binary",
+          "optionSetId": "yesno",
+          "text": "Doing your chores"
+        },
+        {
+          "id": "23",
+          "type": "binary",
+          "optionSetId": "yesno",
+          "text": "Relationships with your friends"
+        },
+        {
+          "id": "24",
+          "type": "binary",
+          "optionSetId": "yesno",
+          "text": "Praying"
+        },
+        {
+          "id": "25",
+          "type": "binary",
+          "optionSetId": "yesno",
+          "text": "Schoolwork"
+        },
+        {
+          "id": "26",
+          "type": "binary",
+          "optionSetId": "yesno",
+          "text": "Relationships with your family"
+        },
+        {
+          "id": "27",
+          "type": "binary",
+          "optionSetId": "yesno",
+          "text": "Being happy with your life"
+        }
+      ],
+      "scoring": {
+        "method": "subscales",
+        "subscaleMethod": "sum",
+        "subscales": {
+          "intrusion": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "avoidance": [
+            "6",
+            "7"
+          ],
+          "cognition_mood": [
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14"
+          ],
+          "arousal": [
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ]
+        }
+      },
+      "subscaleLabels": {
+        "intrusion": "Intrusion",
+        "avoidance": "Avoidance",
+        "cognition_mood": "Negative Cognitions and Mood",
+        "arousal": "Arousal and Reactivity"
+      },
+      "interpretations": {
+        "target": "total",
+        "type": "severity",
+        "ranges": [
+          {
+            "min": 0,
+            "max": 10,
+            "label": "Minimal"
+          },
+          {
+            "min": 11,
+            "max": 20,
+            "label": "Mild"
+          },
+          {
+            "min": 21,
+            "max": 40,
+            "label": "Moderate"
+          },
+          {
+            "min": 41,
+            "max": 60,
+            "label": "Severe"
+          },
+          {
+            "min": 61,
+            "max": 80,
+            "label": "Very severe"
+          }
+        ],
+        "cutoffs": [
+          {
+            "value": 31,
+            "label": "Probable PTSD cutoff"
+          }
+        ]
+      },
+      "alerts": [
+        {
+          "id": "self_harm",
+          "condition": "item.16 >= 1",
+          "message": "Self-harm / risky behavior",
+          "severity": "critical"
+        },
+        {
+          "id": "clinical_cutoff",
+          "condition": "score.cpss5 >= 31",
+          "message": "Above probable-PTSD cutoff",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}
