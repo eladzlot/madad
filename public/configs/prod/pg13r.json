@@ -1,0 +1,186 @@
+{
+  "id": "pg13r",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "pg13r",
+      "meta": {
+        "domains": [
+          "trauma"
+        ],
+        "type": "screener",
+        "populations": [
+          "adult"
+        ],
+        "tags": [
+          "grief",
+          "PGD"
+        ],
+        "source": "Prigerson, Xu & Maciejewski — PG-13-R; Hebrew translation by the Center for Trauma Recovery, with permission from the Center for Prolonged Grief, Columbia University"
+      },
+      "title": "שאלון אבל ממושך (PG-13-R)",
+      "description": "שאלון בן 13 פריטים לסינון הפרעת אבל ממושך (PGD) לפי DSM-5-TR: עשרה תסמיני אבל, משך הזמן מהאובדן ופגיעה בתפקוד.",
+      "keywords": [
+        "PG-13",
+        "PG-13-R",
+        "PGD",
+        "prolonged grief",
+        "grief",
+        "bereavement",
+        "אבל",
+        "אבל ממושך",
+        "שכול",
+        "אובדן"
+      ],
+      "defaultOptionSetId": "intensity_5",
+      "optionSets": {
+        "intensity_5": [
+          {
+            "label": "כלל לא",
+            "value": 1
+          },
+          {
+            "label": "במידה מועטה",
+            "value": 2
+          },
+          {
+            "label": "במידה מסוימת",
+            "value": 3
+          },
+          {
+            "label": "במידה רבה",
+            "value": 4
+          },
+          {
+            "label": "במידה רבה מאוד",
+            "value": 5
+          }
+        ],
+        "yesno": [
+          {
+            "label": "כן",
+            "value": 1
+          },
+          {
+            "label": "לא",
+            "value": 0
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "1",
+          "type": "binary",
+          "text": "האם איבדת מישהו שהיה משמעותי עבורך?",
+          "optionSetId": "yesno"
+        },
+        {
+          "id": "2",
+          "type": "text",
+          "text": "לפני כמה חודשים איבדת את האדם הקרוב אליך? (מספר חודשים)",
+          "inputType": "number",
+          "min": 0,
+          "required": true
+        },
+        {
+          "id": "intro",
+          "type": "instructions",
+          "text": "סמן איך אתה מרגיש כרגע עבור כל אחד מהפריטים הבאים.\n\"מאז המוות...\" או \"כתוצאה מהמוות...\""
+        },
+        {
+          "id": "3",
+          "type": "select",
+          "text": "האם אתה מרגיש געגוע או כמיהה לאדם שנפטר?"
+        },
+        {
+          "id": "4",
+          "type": "select",
+          "text": "האם קשה לך לעשות את הדברים שאתה בדרך כלל עושה, בגלל שאתה חושב הרבה על האדם שנפטר?"
+        },
+        {
+          "id": "5",
+          "type": "select",
+          "text": "האם אתה מרגיש מבולבל לגבי התפקיד שלך בחיים או מרגיש כאילו אינך יודע עוד מי אתה (למשל, תחושה שחלק ממך מת)?"
+        },
+        {
+          "id": "6",
+          "type": "select",
+          "text": "האם אתה מתקשה להאמין שהאדם שנפטר באמת איננו?"
+        },
+        {
+          "id": "7",
+          "type": "select",
+          "text": "האם אתה נמנע מתזכורות לכך שהאדם שנפטר באמת איננו?"
+        },
+        {
+          "id": "8",
+          "type": "select",
+          "text": "האם אתה מרגיש כאב רגשי (למשל, כעס, מרירות, עצב) הקשור למוות?"
+        },
+        {
+          "id": "9",
+          "type": "select",
+          "text": "האם אתה מרגיש שקשה לך להתחבר מחדש לחיים (למשל, קושי להתחבר עם חברים, לעסוק בתחביבים, או לתכנן את העתיד)?"
+        },
+        {
+          "id": "10",
+          "type": "select",
+          "text": "האם אתה מרגיש קהות רגשית או ניתוק מאחרים?"
+        },
+        {
+          "id": "11",
+          "type": "select",
+          "text": "האם אתה מרגיש שהחיים חסרי משמעות בלי האדם שנפטר?"
+        },
+        {
+          "id": "12",
+          "type": "select",
+          "text": "האם אתה מרגיש בודד או תחושת בדידות ללא האדם שנפטר?"
+        },
+        {
+          "id": "13",
+          "type": "binary",
+          "text": "האם התסמינים שצוינו למעלה גרמו לפגיעה משמעותית בתפקוד החברתי, התעסוקתי או בתחומים חשובים אחרים?",
+          "optionSetId": "yesno"
+        }
+      ],
+      "scoring": {
+        "method": "sum",
+        "exclude": [
+          "1",
+          "13"
+        ]
+      },
+      "interpretations": {
+        "target": "total",
+        "type": "screening",
+        "ranges": [
+          {
+            "min": 10,
+            "max": 29,
+            "label": "מתחת לסף"
+          },
+          {
+            "min": 30,
+            "max": 50,
+            "label": "מעל הסף — תסמיני אבל ממושך ברמה תסמונתית"
+          }
+        ],
+        "cutoffs": [
+          {
+            "value": 30,
+            "label": "סף PGD"
+          }
+        ]
+      },
+      "alerts": [
+        {
+          "id": "pgd_probable",
+          "condition": "score.pg13r >= 30 && item.13 == 1",
+          "message": "חשד להפרעת אבל ממושך",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

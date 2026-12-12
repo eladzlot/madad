@@ -1558,6 +1558,42 @@
       }
     },
     {
+      "id": "pg13r",
+      "kind": "questionnaire",
+      "title": "שאלון אבל ממושך (PG-13-R)",
+      "description": "שאלון בן 13 פריטים לסינון הפרעת אבל ממושך (PGD) לפי DSM-5-TR: עשרה תסמיני אבל, משך הזמן מהאובדן ופגיעה בתפקוד.",
+      "keywords": [
+        "PG-13",
+        "PG-13-R",
+        "PGD",
+        "prolonged grief",
+        "grief",
+        "bereavement",
+        "אבל",
+        "אבל ממושך",
+        "שכול",
+        "אובדן"
+      ],
+      "itemCount": 13,
+      "estMinutes": 2,
+      "hasConditional": false,
+      "domains": [
+        "trauma"
+      ],
+      "type": "screener",
+      "populations": [
+        "adult"
+      ],
+      "tags": [
+        "grief",
+        "PGD"
+      ],
+      "featured": false,
+      "languages": [
+        "he"
+      ]
+    },
+    {
       "id": "phq9",
       "kind": "questionnaire",
       "title": "שאלון דיכאון (PHQ-9)",
@@ -2296,6 +2332,42 @@
           ]
         }
       }
+    },
+    {
+      "id": "tbq",
+      "kind": "questionnaire",
+      "title": "שאלון אמונות אופייניות (TBQ)",
+      "description": "שאלון בן 25 פריטים להערכת אמונות ומחשבות לא מסתגלות לגבי האובדן, העצמי, אחרים והעולם, הפוגעות בהסתגלות לאבל.",
+      "keywords": [
+        "TBQ",
+        "Typical Beliefs",
+        "grief",
+        "prolonged grief",
+        "CGT",
+        "אבל",
+        "אבל ממושך",
+        "אמונות",
+        "קוגניציות"
+      ],
+      "itemCount": 25,
+      "estMinutes": 3,
+      "hasConditional": false,
+      "domains": [
+        "trauma"
+      ],
+      "type": "process",
+      "populations": [
+        "adult"
+      ],
+      "tags": [
+        "grief",
+        "PGD",
+        "CGT"
+      ],
+      "featured": false,
+      "languages": [
+        "he"
+      ]
     },
     {
       "id": "tesi_prr",

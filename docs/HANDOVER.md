@@ -265,6 +265,8 @@ of git; never relocate them somewhere tracked.
 | `tesi_prr` | סקר אירועים טראומטיים — דיווח הורי (TESI-PRR) | Parent report, early childhood; score = number of event types endorsed (custom formula), with conditional follow-ups per event; English file |
 | `cpss5` | שאלון פוסט-טראומה לילדים — דיווח עצמי (CPSS-SR-5) | Ages 8–18; 20 symptom items 0–4 in 4 sum subscales + 7 yes/no impairment items (unscored); severity bands (EPIS scoring sheet), cutoff 31 (Foa et al., 2018); critical alert on item 16, warning at ≥ 31; MOH Hebrew (Rachamim); English file |
 | `stss` | שאלון סטרס טראומטי משני (STSS) | Secondary traumatic stress in clinicians; 3 sum subscales; cutoff 38 (Bride 2007); warning alert; unvalidated Hebrew; © Bride, free non-commercial |
+| `pg13r` | שאלון אבל ממושך (PG-13-R) | Prolonged grief; loss yes/no + months since death (number) + 10 symptom items 1–5 summed (10–50) + impairment yes/no (unscored); screening cutoff ≥ 30 (Prigerson et al., 2021); warning alert at ≥ 30 with impairment; Hebrew by the Center for Trauma Recovery; no English file |
+| `tbq` | שאלון אמונות אופייניות (TBQ) | Grief cognitions; 25 items 0–4 summed (0–100) + 5 factor subscales via subscaleFormulas (Skritskaya et al., 2017; items 15, 17 in total only); no cutoff; © Columbia Center for Prolonged Grief, Hebrew by the Center for Trauma Recovery with permission; no English file |
 
 **Psychosis / prodrome**
 
