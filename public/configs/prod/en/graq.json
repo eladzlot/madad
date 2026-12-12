@@ -1,0 +1,147 @@
+{
+  "id": "graq",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "graq",
+      "meta": {
+        "domains": [
+          "trauma"
+        ],
+        "type": "process",
+        "populations": [
+          "adult"
+        ],
+        "tags": [
+          "grief",
+          "PGD",
+          "CGT",
+          "avoidance"
+        ],
+        "source": "Columbia Center for Complicated Grief, Assessment Instrument Packet (Shear, © 2015) — English original; Shear et al. (2007)"
+      },
+      "title": "Grief-Related Avoidance Questionnaire (GRAQ)",
+      "description": "A 15-item measure of how often the bereaved person avoids situations, places and activities that remind them of the loss.",
+      "keywords": [
+        "GRAQ",
+        "grief avoidance",
+        "avoidance",
+        "grief",
+        "prolonged grief",
+        "complicated grief",
+        "CGT",
+        "bereavement"
+      ],
+      "defaultOptionSetId": "frequency_5",
+      "optionSets": {
+        "frequency_5": [
+          {
+            "label": "Never",
+            "value": 0
+          },
+          {
+            "label": "Rarely",
+            "value": 1
+          },
+          {
+            "label": "Sometimes",
+            "value": 2
+          },
+          {
+            "label": "Often",
+            "value": 3
+          },
+          {
+            "label": "Always",
+            "value": 4
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "intro",
+          "type": "instructions",
+          "text": "Often individuals who have lost a close friend or family member find it very painful to do certain things that remind them of the loss. Below are some situations and activities that are commonly affected. We are asking you to rate each item below by telling us how often you avoid each of these situations. Please rate these items based on your behavior since the loss by choosing the number associated with how often you avoid the situations."
+        },
+        {
+          "id": "1",
+          "type": "select",
+          "text": "Do you avoid visiting the final place of rest (gravesite, urn, etc.) or memorial site?"
+        },
+        {
+          "id": "2",
+          "type": "select",
+          "text": "Do you avoid places associated with the death? (for example, hospitals, funeral homes or other places that remind you of the death)"
+        },
+        {
+          "id": "3",
+          "type": "select",
+          "text": "Do you avoid looking at photographs of the person who died?"
+        },
+        {
+          "id": "4",
+          "type": "select",
+          "text": "Do you find yourself trying not to think about the person who died?"
+        },
+        {
+          "id": "5",
+          "type": "select",
+          "text": "Do you avoid talking about the person who died with family members or friends?"
+        },
+        {
+          "id": "6",
+          "type": "select",
+          "text": "Do you avoid contact with personal belongings of the person who died? Is it hard to go through their things?"
+        },
+        {
+          "id": "7",
+          "type": "select",
+          "text": "Do you avoid rooms or places that you associate with the person who died?"
+        },
+        {
+          "id": "8",
+          "type": "select",
+          "text": "Do you avoid activities around your home that are associated with the person who died? (For example, things like eating meals in the dining room, carrying out home improvements that were planned by the person who died, or would have pleased the person, watching television shows that were favorites of the person who died)"
+        },
+        {
+          "id": "9",
+          "type": "select",
+          "text": "Do you avoid activities outside your home associated with the person who died? (For example, things like taking a walk they used to take, going to certain restaurants they used to visit, attending religious services in a church or synagogue the person who died frequented)"
+        },
+        {
+          "id": "10",
+          "type": "select",
+          "text": "Do you avoid activities with family members that are associated with the person who died? (For example, things like participating in family gatherings)"
+        },
+        {
+          "id": "11",
+          "type": "select",
+          "text": "Do you avoid social activities with friends that are associated with the person who died? (For example, things like accepting dinner invitations, engaging in recreational activities such as watching movies or attending sporting events)"
+        },
+        {
+          "id": "12",
+          "type": "select",
+          "text": "Do you avoid social activities with couples or other groups that provoke feelings of being “odd man out” or feelings of intense longing for the person who died?"
+        },
+        {
+          "id": "13",
+          "type": "select",
+          "text": "Do you avoid going to funerals?"
+        },
+        {
+          "id": "14",
+          "type": "select",
+          "text": "Do you avoid visiting with ill people?"
+        },
+        {
+          "id": "15",
+          "type": "select",
+          "text": "Do you avoid talking to others about their painful losses?"
+        }
+      ],
+      "scoring": {
+        "method": "sum"
+      }
+    }
+  ]
+}

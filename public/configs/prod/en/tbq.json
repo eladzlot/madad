@@ -1,0 +1,211 @@
+{
+  "id": "tbq",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "tbq",
+      "meta": {
+        "domains": [
+          "trauma"
+        ],
+        "type": "process",
+        "populations": [
+          "adult"
+        ],
+        "tags": [
+          "grief",
+          "PGD",
+          "CGT"
+        ],
+        "source": "Columbia Center for Complicated Grief, Assessment Instrument Packet (Shear, © 2015) — English original; Skritskaya et al. (2017)"
+      },
+      "title": "Typical Beliefs Questionnaire (TBQ)",
+      "description": "A 25-item measure of beliefs about the loss, oneself, others and the world that interfere with adapting to grief.",
+      "keywords": [
+        "TBQ",
+        "Typical Beliefs",
+        "grief",
+        "prolonged grief",
+        "complicated grief",
+        "CGT",
+        "beliefs",
+        "cognitions",
+        "bereavement"
+      ],
+      "defaultOptionSetId": "belief_5",
+      "optionSets": {
+        "belief_5": [
+          {
+            "label": "Not at all",
+            "value": 0
+          },
+          {
+            "label": "Somewhat",
+            "value": 1
+          },
+          {
+            "label": "Moderately",
+            "value": 2
+          },
+          {
+            "label": "Strongly",
+            "value": 3
+          },
+          {
+            "label": "Very Strongly",
+            "value": 4
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "intro",
+          "type": "instructions",
+          "text": "Bereaved people have some typical thoughts and beliefs about their loved one's death and about themselves, others, and the world at large. People differ in how strongly they think or believe these things. Please read each item and choose the number from 0-4 that indicates how strongly you believe it."
+        },
+        {
+          "id": "1",
+          "type": "select",
+          "text": "This death should not have happened"
+        },
+        {
+          "id": "2",
+          "type": "select",
+          "text": "You should have done something to prevent the death or make it easier"
+        },
+        {
+          "id": "3",
+          "type": "select",
+          "text": "Someone else could have prevented this death or made it easier"
+        },
+        {
+          "id": "4",
+          "type": "select",
+          "text": "The world is filled with unpredictable dangers"
+        },
+        {
+          "id": "5",
+          "type": "select",
+          "text": "Grief is your main tie to your loved one because it feels like all you have left of them"
+        },
+        {
+          "id": "6",
+          "type": "select",
+          "text": "It isn't fair that this person died"
+        },
+        {
+          "id": "7",
+          "type": "select",
+          "text": "You should have expressed your love and appreciation more often or made your loved one happier"
+        },
+        {
+          "id": "8",
+          "type": "select",
+          "text": "There is no place that is safe anymore"
+        },
+        {
+          "id": "9",
+          "type": "select",
+          "text": "You don't understand why your grief is not getting better"
+        },
+        {
+          "id": "10",
+          "type": "select",
+          "text": "Bad things are uncontrollable"
+        },
+        {
+          "id": "11",
+          "type": "select",
+          "text": "Grieving less would mean you were uncaring, heartless or cold, or that you were betraying your loved one"
+        },
+        {
+          "id": "12",
+          "type": "select",
+          "text": "Your loved one did not have to die in this way"
+        },
+        {
+          "id": "13",
+          "type": "select",
+          "text": "Life is unbearable without the person who died"
+        },
+        {
+          "id": "14",
+          "type": "select",
+          "text": "The only thing that can really help you is to have this person back"
+        },
+        {
+          "id": "15",
+          "type": "select",
+          "text": "You need a confidant-someone who you can really talk to and feel close to"
+        },
+        {
+          "id": "16",
+          "type": "select",
+          "text": "Other people are tired of your endless grief"
+        },
+        {
+          "id": "17",
+          "type": "select",
+          "text": "Your loved one should have taken better care of her or himself"
+        },
+        {
+          "id": "18",
+          "type": "select",
+          "text": "You need the person who died to help you cope with stress or problems"
+        },
+        {
+          "id": "19",
+          "type": "select",
+          "text": "You have nowhere to turn now that your loved one is gone"
+        },
+        {
+          "id": "20",
+          "type": "select",
+          "text": "You need to guard against forgetting the person who died"
+        },
+        {
+          "id": "21",
+          "type": "select",
+          "text": "You need to stop grieving so much"
+        },
+        {
+          "id": "22",
+          "type": "select",
+          "text": "Something is wrong with you because you are grieving so much. You should be over this by now"
+        },
+        {
+          "id": "23",
+          "type": "select",
+          "text": "Spending time with other people is hard because you cannot share your grief with them"
+        },
+        {
+          "id": "24",
+          "type": "select",
+          "text": "You can't stop wishing your loved one was still here"
+        },
+        {
+          "id": "25",
+          "type": "select",
+          "text": "You need this person so much that they should not have died"
+        }
+      ],
+      "scoring": {
+        "method": "sum",
+        "subscaleFormulas": {
+          "protest": "sum(item.1, item.2, item.3, item.6, item.12)",
+          "world": "sum(item.4, item.8, item.10)",
+          "needing": "sum(item.13, item.14, item.18, item.19, item.24, item.25)",
+          "less_grief_wrong": "sum(item.5, item.7, item.11, item.20, item.23)",
+          "grieving_too_much": "sum(item.9, item.16, item.21, item.22)"
+        }
+      },
+      "subscaleLabels": {
+        "protest": "Protesting the Death",
+        "world": "Negative Thoughts About the World",
+        "needing": "Needing the Person",
+        "less_grief_wrong": "Less Grief Is Wrong",
+        "grieving_too_much": "Grieving Too Much"
+      }
+    }
+  ]
+}

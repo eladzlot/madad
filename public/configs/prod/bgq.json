@@ -1,0 +1,119 @@
+{
+  "id": "bgq",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "bgq",
+      "meta": {
+        "domains": [
+          "trauma"
+        ],
+        "type": "screener",
+        "populations": [
+          "adult"
+        ],
+        "tags": [
+          "grief",
+          "PGD"
+        ],
+        "source": "Shear & Essock, Brief Grief Questionnaire; Hebrew translation by the Center for Trauma Recovery, with permission from the Center for Prolonged Grief, Columbia University (© 2022)"
+      },
+      "title": "שאלון אבל קצר (BGQ)",
+      "description": "שאלון סינון קצר בן 5 פריטים לאבל מורכב (ממושך).",
+      "keywords": [
+        "BGQ",
+        "Brief Grief Questionnaire",
+        "complicated grief",
+        "prolonged grief",
+        "grief",
+        "screening",
+        "אבל",
+        "אבל ממושך",
+        "אבל מורכב",
+        "סינון"
+      ],
+      "defaultOptionSetId": "amount_3",
+      "optionSets": {
+        "amount_3": [
+          {
+            "label": "בכלל לא",
+            "value": 0
+          },
+          {
+            "label": "קצת",
+            "value": 1
+          },
+          {
+            "label": "מאוד",
+            "value": 2
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "1",
+          "type": "select",
+          "text": "עד כמה את/ה מתקשה לקבל את המוות של האדם היקר לך?"
+        },
+        {
+          "id": "2",
+          "type": "select",
+          "text": "עד כמה האבל שלך עדיין מפריע לחייך?"
+        },
+        {
+          "id": "3",
+          "type": "select",
+          "text": "עד כמה יש לך תמונות או מחשבות על האדם היקר לך כאשר הוא/היא נפטר/ה או מחשבות אחרות בנוגע למוות שמאוד מפריעות לך?"
+        },
+        {
+          "id": "4",
+          "type": "select",
+          "text": "האם יש דברים שנהגת לעשות כאשר האדם היקר לך היה/הייתה בחיים, שכיום אינך מרגיש/ה בנוח לעשות יותר, כלומר דברים שאת/ה נמנע/ת מהם? למשל, ללכת למקומות שבהם הייתם יחד, לעשות פעילויות שנהניתם מהן יחד, או להימנע מלהסתכל בתמונות או לדבר על האדם היקר לך? עד כמה את/ה נמנע/ת מהדברים האלה כיום?"
+        },
+        {
+          "id": "5",
+          "type": "select",
+          "text": "עד כמה את/ה מרגיש/ה מנותק/ת או רחוק/ה מאנשים אחרים מאז שהאדם היקר לך נפטר/ה, אפילו מאנשים שבעבר היית קרוב/ה אליהם, כמו בני משפחה או חברים?"
+        }
+      ],
+      "scoring": {
+        "method": "sum"
+      },
+      "interpretations": {
+        "target": "total",
+        "type": "screening",
+        "ranges": [
+          {
+            "min": 0,
+            "max": 3,
+            "label": "מתחת לסף הסינון"
+          },
+          {
+            "min": 4,
+            "max": 10,
+            "label": "סינון חיובי — חשד לאבל מורכב"
+          }
+        ],
+        "cutoffs": [
+          {
+            "value": 4,
+            "label": "סף סינון"
+          }
+        ]
+      },
+      "psychometrics": {
+        "reliability": 0.75,
+        "sd": 2.15,
+        "source": "Ito et al. 2012"
+      },
+      "alerts": [
+        {
+          "id": "cg_screen",
+          "condition": "score.bgq >= 4",
+          "message": "סינון חיובי לאבל מורכב",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

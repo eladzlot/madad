@@ -170,6 +170,58 @@
       }
     },
     {
+      "id": "bgq",
+      "kind": "questionnaire",
+      "title": "שאלון אבל קצר (BGQ)",
+      "description": "שאלון סינון קצר בן 5 פריטים לאבל מורכב (ממושך).",
+      "keywords": [
+        "BGQ",
+        "Brief Grief Questionnaire",
+        "complicated grief",
+        "prolonged grief",
+        "grief",
+        "screening",
+        "אבל",
+        "אבל ממושך",
+        "אבל מורכב",
+        "סינון"
+      ],
+      "itemCount": 5,
+      "estMinutes": 1,
+      "hasConditional": false,
+      "domains": [
+        "trauma"
+      ],
+      "type": "screener",
+      "populations": [
+        "adult"
+      ],
+      "tags": [
+        "grief",
+        "PGD"
+      ],
+      "featured": false,
+      "languages": [
+        "he",
+        "en"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Brief Grief Questionnaire (BGQ)",
+          "description": "A 5-item screen for complicated (prolonged) grief.",
+          "keywords": [
+            "BGQ",
+            "Brief Grief Questionnaire",
+            "complicated grief",
+            "prolonged grief",
+            "grief",
+            "screening",
+            "bereavement"
+          ]
+        }
+      }
+    },
+    {
       "id": "cape15",
       "kind": "questionnaire",
       "title": "שאלון חוויות פסיכוטיות עכשוויות (CAPE-P15)",
@@ -863,6 +915,60 @@
             "generalized anxiety",
             "worry",
             "screening"
+          ]
+        }
+      }
+    },
+    {
+      "id": "graq",
+      "kind": "questionnaire",
+      "title": "שאלון הימנעות הקשורה לאבל (GRAQ)",
+      "description": "שאלון בן 15 פריטים להערכת תדירות ההימנעות ממצבים, מקומות ופעילויות המזכירים את האובדן.",
+      "keywords": [
+        "GRAQ",
+        "grief avoidance",
+        "avoidance",
+        "grief",
+        "prolonged grief",
+        "CGT",
+        "אבל",
+        "אבל ממושך",
+        "הימנעות"
+      ],
+      "itemCount": 15,
+      "estMinutes": 2,
+      "hasConditional": false,
+      "domains": [
+        "trauma"
+      ],
+      "type": "process",
+      "populations": [
+        "adult"
+      ],
+      "tags": [
+        "grief",
+        "PGD",
+        "CGT",
+        "avoidance"
+      ],
+      "featured": false,
+      "languages": [
+        "he",
+        "en"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Grief-Related Avoidance Questionnaire (GRAQ)",
+          "description": "A 15-item measure of how often the bereaved person avoids situations, places and activities that remind them of the loss.",
+          "keywords": [
+            "GRAQ",
+            "grief avoidance",
+            "avoidance",
+            "grief",
+            "prolonged grief",
+            "complicated grief",
+            "CGT",
+            "bereavement"
           ]
         }
       }
@@ -1590,8 +1696,27 @@
       ],
       "featured": false,
       "languages": [
-        "he"
-      ]
+        "he",
+        "en"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Prolonged Grief Disorder (PG-13-R)",
+          "description": "A 13-item screen for DSM-5-TR prolonged grief disorder: ten grief symptoms, time since the loss and functional impairment.",
+          "keywords": [
+            "PG-13",
+            "PG-13-R",
+            "PGD",
+            "prolonged grief",
+            "grief",
+            "bereavement",
+            "loss",
+            "mourning",
+            "complicated grief",
+            "screening"
+          ]
+        }
+      }
     },
     {
       "id": "phq9",
@@ -2366,8 +2491,26 @@
       ],
       "featured": false,
       "languages": [
-        "he"
-      ]
+        "he",
+        "en"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Typical Beliefs Questionnaire (TBQ)",
+          "description": "A 25-item measure of beliefs about the loss, oneself, others and the world that interfere with adapting to grief.",
+          "keywords": [
+            "TBQ",
+            "Typical Beliefs",
+            "grief",
+            "prolonged grief",
+            "complicated grief",
+            "CGT",
+            "beliefs",
+            "cognitions",
+            "bereavement"
+          ]
+        }
+      }
     },
     {
       "id": "tesi_prr",

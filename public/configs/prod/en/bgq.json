@@ -1,0 +1,116 @@
+{
+  "id": "bgq",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "bgq",
+      "meta": {
+        "domains": [
+          "trauma"
+        ],
+        "type": "screener",
+        "populations": [
+          "adult"
+        ],
+        "tags": [
+          "grief",
+          "PGD"
+        ],
+        "source": "Columbia Center for Complicated Grief, Assessment Instrument Packet (Shear, © 2015) — English original; Shear & Essock"
+      },
+      "title": "Brief Grief Questionnaire (BGQ)",
+      "description": "A 5-item screen for complicated (prolonged) grief.",
+      "keywords": [
+        "BGQ",
+        "Brief Grief Questionnaire",
+        "complicated grief",
+        "prolonged grief",
+        "grief",
+        "screening",
+        "bereavement"
+      ],
+      "defaultOptionSetId": "amount_3",
+      "optionSets": {
+        "amount_3": [
+          {
+            "label": "Not at all",
+            "value": 0
+          },
+          {
+            "label": "Somewhat",
+            "value": 1
+          },
+          {
+            "label": "A lot",
+            "value": 2
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "1",
+          "type": "select",
+          "text": "How much are you having trouble accepting the death of your loved one?"
+        },
+        {
+          "id": "2",
+          "type": "select",
+          "text": "How much does your grief still interfere with your life?"
+        },
+        {
+          "id": "3",
+          "type": "select",
+          "text": "How much are you having images or thoughts of your loved one when he/she died or other thoughts about the death that really bother you?"
+        },
+        {
+          "id": "4",
+          "type": "select",
+          "text": "Are there things you used to do when your loved one was alive that you don't feel comfortable doing anymore, that you avoid? Like going somewhere you went with him/her, or doing things you used to enjoy together? Or avoiding looking at pictures or talking about your loved one? How much are you avoiding these things?"
+        },
+        {
+          "id": "5",
+          "type": "select",
+          "text": "How much are you feeling cut off or distant from other people since your loved one died, even people you used to be close to like family or friends?"
+        }
+      ],
+      "scoring": {
+        "method": "sum"
+      },
+      "interpretations": {
+        "target": "total",
+        "type": "screening",
+        "ranges": [
+          {
+            "min": 0,
+            "max": 3,
+            "label": "Below screening threshold"
+          },
+          {
+            "min": 4,
+            "max": 10,
+            "label": "Screen positive — possible complicated grief"
+          }
+        ],
+        "cutoffs": [
+          {
+            "value": 4,
+            "label": "Screening threshold"
+          }
+        ]
+      },
+      "psychometrics": {
+        "reliability": 0.75,
+        "sd": 2.15,
+        "source": "Ito et al. 2012"
+      },
+      "alerts": [
+        {
+          "id": "cg_screen",
+          "condition": "score.bgq >= 4",
+          "message": "Complicated grief screen +",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

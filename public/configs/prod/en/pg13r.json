@@ -1,0 +1,186 @@
+{
+  "id": "pg13r",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "pg13r",
+      "meta": {
+        "domains": [
+          "trauma"
+        ],
+        "type": "screener",
+        "populations": [
+          "adult"
+        ],
+        "tags": [
+          "grief",
+          "PGD"
+        ],
+        "source": "Prigerson, Xu & Maciejewski — PG-13-Revised, English original (Prigerson et al., 2021, World Psychiatry)"
+      },
+      "title": "Prolonged Grief Disorder (PG-13-R)",
+      "description": "A 13-item screen for DSM-5-TR prolonged grief disorder: ten grief symptoms, time since the loss and functional impairment.",
+      "keywords": [
+        "PG-13",
+        "PG-13-R",
+        "PGD",
+        "prolonged grief",
+        "grief",
+        "bereavement",
+        "loss",
+        "mourning",
+        "complicated grief",
+        "screening"
+      ],
+      "defaultOptionSetId": "intensity_5",
+      "optionSets": {
+        "intensity_5": [
+          {
+            "label": "Not at all",
+            "value": 1
+          },
+          {
+            "label": "Slightly",
+            "value": 2
+          },
+          {
+            "label": "Somewhat",
+            "value": 3
+          },
+          {
+            "label": "Quite a bit",
+            "value": 4
+          },
+          {
+            "label": "Overwhelmingly",
+            "value": 5
+          }
+        ],
+        "yesno": [
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "No",
+            "value": 0
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "1",
+          "type": "binary",
+          "text": "Have you lost someone significant to you?",
+          "optionSetId": "yesno"
+        },
+        {
+          "id": "2",
+          "type": "text",
+          "text": "How many months has it been since your significant other died? (number of months)",
+          "inputType": "number",
+          "min": 0,
+          "required": true
+        },
+        {
+          "id": "intro",
+          "type": "instructions",
+          "text": "For each item, please indicate how you currently feel.\n\"Since the death, or as a result of the death...\""
+        },
+        {
+          "id": "3",
+          "type": "select",
+          "text": "Do you feel yourself longing or yearning for the person who died?"
+        },
+        {
+          "id": "4",
+          "type": "select",
+          "text": "Do you have trouble doing the things you normally do because you are thinking so much about the person who died?"
+        },
+        {
+          "id": "5",
+          "type": "select",
+          "text": "Do you feel confused about your role in life or feel like you don't know who you are any more (i.e., feeling like that a part of you has died)?"
+        },
+        {
+          "id": "6",
+          "type": "select",
+          "text": "Do you have trouble believing that the person who died is really gone?"
+        },
+        {
+          "id": "7",
+          "type": "select",
+          "text": "Do you avoid reminders that the person who died is really gone?"
+        },
+        {
+          "id": "8",
+          "type": "select",
+          "text": "Do you feel emotional pain (e.g., anger, bitterness, sorrow) related to the death?"
+        },
+        {
+          "id": "9",
+          "type": "select",
+          "text": "Do you feel that you have trouble re-engaging in life (e.g., problems engaging with friends, pursuing interests, planning for the future)?"
+        },
+        {
+          "id": "10",
+          "type": "select",
+          "text": "Do you feel emotionally numb or detached from others?"
+        },
+        {
+          "id": "11",
+          "type": "select",
+          "text": "Do you feel that life is meaningless without the person who died?"
+        },
+        {
+          "id": "12",
+          "type": "select",
+          "text": "Do you feel alone or lonely without the deceased?"
+        },
+        {
+          "id": "13",
+          "type": "binary",
+          "text": "Have the symptoms above caused significant impairment in social, occupational, or other important areas of functioning?",
+          "optionSetId": "yesno"
+        }
+      ],
+      "scoring": {
+        "method": "sum",
+        "exclude": [
+          "1",
+          "13"
+        ]
+      },
+      "interpretations": {
+        "target": "total",
+        "type": "screening",
+        "ranges": [
+          {
+            "min": 10,
+            "max": 29,
+            "label": "Below threshold"
+          },
+          {
+            "min": 30,
+            "max": 50,
+            "label": "Above threshold — syndromal-level prolonged grief symptoms"
+          }
+        ],
+        "cutoffs": [
+          {
+            "value": 30,
+            "label": "PGD threshold"
+          }
+        ]
+      },
+      "alerts": [
+        {
+          "id": "pgd_probable",
+          "condition": "score.pg13r >= 30 && item.13 == 1",
+          "message": "Possible prolonged grief",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}
