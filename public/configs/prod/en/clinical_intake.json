@@ -106,6 +106,16 @@
             }
           ],
           "else": []
+        },
+        {
+          "type": "if",
+          "condition": "count(item.diamond_sr.q29) + count(item.diamond_sr.q30) > 0",
+          "then": [
+            {
+              "questionnaireId": "cape15"
+            }
+          ],
+          "else": []
         }
       ]
     }
@@ -119,6 +129,7 @@
     "configs/prod/en/gad7.json",
     "configs/prod/en/phq9.json",
     "configs/prod/en/hai.json",
-    "configs/prod/en/mgh_hps.json"
+    "configs/prod/en/mgh_hps.json",
+    "configs/prod/en/cape15.json"
   ]
 }

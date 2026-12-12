@@ -740,7 +740,7 @@
       "id": "diamond_sr",
       "kind": "questionnaire",
       "title": "DIAMOND Self Report Screener",
-      "description": "שאלון סינון בן 30 פריטים (כן/לא) המכסה חרדה, מצב רוח, ספקטרום טורדני-כפייתי, טראומה, פסיכוזה, הפרעות אכילה, שימוש בחומרים, ADHD והפרעות טיק.",
+      "description": "שאלון סינון בן 30 פריטים (כן/לא, ושני פריטי פסיכוזה כרשימת סימון) המכסה חרדה, מצב רוח, ספקטרום טורדני-כפייתי, טראומה, פסיכוזה, הפרעות…",
       "keywords": [
         "DIAMOND",
         "screener",
@@ -771,7 +771,7 @@
       "i18n": {
         "en": {
           "title": "DIAMOND Self Report Screener",
-          "description": "A 30-item yes/no screener covering anxiety, mood, obsessive-compulsive spectrum, trauma, psychosis, eating disorders, substance use, ADHD…",
+          "description": "A 30-item yes/no screener (the two psychosis items are checklists) covering anxiety, mood, obsessive-compulsive spectrum, trauma,…",
           "keywords": [
             "screening",
             "DIAMOND",
