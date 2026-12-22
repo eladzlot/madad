@@ -1,0 +1,200 @@
+{
+  "id": "spovi",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "spovi",
+      "meta": {
+        "domains": [
+          "anxiety"
+        ],
+        "type": "severity",
+        "populations": [
+          "adult"
+        ],
+        "tags": [
+          "emetophobia",
+          "exposure"
+        ],
+        "source": "Veale et al. (2013), Cognitive Therapy and Research 37:595–604. Hebrew translation supplied by the clinician, translator unknown; unvalidated — psychometrics are from the English version."
+      },
+      "title": "שאלון פוביה מהקאה (SPOVI)",
+      "description": "שאלון בן 14 פריטים להערכת חומרת פוביה מהקאה (אמטופוביה) בשבוע האחרון: הימנעות וניטור איומים; משמש לסינון ולמעקב אחר שינוי בטיפול.",
+      "keywords": [
+        "SPOVI",
+        "emetophobia",
+        "vomiting",
+        "specific phobia",
+        "פוביה מהקאה",
+        "אמטופוביה",
+        "הקאה",
+        "בחילה",
+        "פוביה ספציפית"
+      ],
+      "defaultOptionSetId": "frequency_5",
+      "optionSets": {
+        "frequency_5": [
+          {
+            "label": "בכלל לא",
+            "value": 0
+          },
+          {
+            "label": "קצת",
+            "value": 1
+          },
+          {
+            "label": "לעיתים קרובות",
+            "value": 2
+          },
+          {
+            "label": "הרבה",
+            "value": 3
+          },
+          {
+            "label": "כל הזמן",
+            "value": 4
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "intro",
+          "type": "instructions",
+          "text": "אנא סמן/י את המספר המתאר בצורה הטובה ביותר כיצד הפחד שלך מהקאה השפיע עלייך במהלך השבוע האחרון כולל היום."
+        },
+        {
+          "id": "1",
+          "type": "select",
+          "text": "דאגתי בנוגע לאפשרות שאני או אחרים נקיא"
+        },
+        {
+          "id": "2",
+          "type": "select",
+          "text": "נמנעתי ממבוגרים או ילדים בגלל הפחד שלי מהקאה"
+        },
+        {
+          "id": "3",
+          "type": "select",
+          "text": "נמנעתי ממצבים או פעילויות בגלל הפחד שלי מהקאה"
+        },
+        {
+          "id": "4",
+          "type": "select",
+          "text": "ניסיתי למצוא סיבות להסביר מדוע אני מרגיש/ה בחילה"
+        },
+        {
+          "id": "5",
+          "type": "select",
+          "text": "נמנעתי מחפצים שאנשים אחרים נגעו בהם בגלל הפחד שלי מהקאה"
+        },
+        {
+          "id": "6",
+          "type": "select",
+          "text": "הייתי ממוקד/ת בשאלה האם אני מרגיש/ה לא טוב ועשוי/ה להקיא במקום בדברים אחרים בסביבתי"
+        },
+        {
+          "id": "7",
+          "type": "select",
+          "text": "בחנתי אחרים כדי לראות האם הם אולי חולים ומקיאים"
+        },
+        {
+          "id": "8",
+          "type": "select",
+          "text": "אם אני חושב/ת שאני הולך/ת להקיא, אני עושה משהו כדי לנסות לעצור את עצמי מלהקיא"
+        },
+        {
+          "id": "9",
+          "type": "select",
+          "text": "ניסיתי להימנע או לשלוט בכל מחשבה או דימוי בנוגע להקאה"
+        },
+        {
+          "id": "10",
+          "type": "select",
+          "text": "הגבלתי את כמות או סוג האוכל שאני אוכל/ת או האלכוהול שאני שותה בגלל הפחד שלי מהקאה"
+        },
+        {
+          "id": "11",
+          "type": "select",
+          "text": "הרגשתי בחילה"
+        },
+        {
+          "id": "12",
+          "type": "select",
+          "text": "חשבתי איך לעצור את עצמי או אחרים מלהקיא"
+        },
+        {
+          "id": "13",
+          "type": "select",
+          "text": "חיפשתי אישורים לכך שאני או אחרים לא נהיה חולים ונקיא"
+        },
+        {
+          "id": "14",
+          "type": "select",
+          "text": "ברחתי מסיטואציות בגלל פחד שאולי אני או אחרים נקיא"
+        }
+      ],
+      "scoring": {
+        "method": "subscales",
+        "subscales": {
+          "avoidance": [
+            "2",
+            "3",
+            "5",
+            "7",
+            "9",
+            "10",
+            "14"
+          ],
+          "threat_monitoring": [
+            "1",
+            "4",
+            "6",
+            "8",
+            "11",
+            "12",
+            "13"
+          ]
+        }
+      },
+      "subscaleLabels": {
+        "avoidance": "הימנעות (Avoidance)",
+        "threat_monitoring": "ניטור איומים (Threat Monitoring)"
+      },
+      "interpretations": {
+        "target": "total",
+        "type": "screening",
+        "ranges": [
+          {
+            "min": 0,
+            "max": 10,
+            "label": "מתחת לסף הסינון"
+          },
+          {
+            "min": 11,
+            "max": 56,
+            "label": "סינון חיובי — חשד לפוביה מהקאה"
+          }
+        ],
+        "cutoffs": [
+          {
+            "value": 11,
+            "label": "סף סינון"
+          }
+        ]
+      },
+      "psychometrics": {
+        "reliability": 0.91,
+        "sd": 12.95,
+        "source": "Veale et al. (2013), emetophobia group (n = 95): Cronbach's α and SD. One-week test-retest r = .85 not used (n = 31)"
+      },
+      "alerts": [
+        {
+          "id": "above_cutoff",
+          "condition": "score.spovi >= 11",
+          "message": "סינון חיובי לפוביה מהקאה",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

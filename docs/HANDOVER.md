@@ -240,6 +240,7 @@ of git; never relocate them somewhere tracked.
 | `scared_child` | שאלון חרדה לילדים — דיווח עצמי (SCARED) | 41 items, 5 sum subscales; screening cutoff 25; warning alert |
 | `scared_parent` | שאלון חרדה לילדים — דיווח הורי (SCARED) | Parent-report twin of `scared_child`; same scoring and cutoff |
 | `ius12` | שאלון חוסר סבילות לאי-ודאות (IUS-12) | Process measure (anxiety + OCD); 1–5 scale, 2 sum subscales (prospective 7 / inhibitory 5), total 12–60; no validated cutoffs; RCI from Jacoby et al., 2013; HUJI lab Hebrew, unvalidated; English file |
+| `spovi` | שאלון פוביה מהקאה (SPOVI) | Emetophobia severity; 14 items 0–4, 2 sum subscales of 7 (avoidance / threat monitoring), total 0–56; screen positive ≥ 11 (published as > 10; Veale et al., 2013); warning alert at ≥ 11; RCI from the clinical group (α .91, SD 12.95); free to use with citation; unvalidated Hebrew; English file (official form) |
 
 **OCD and related**
 

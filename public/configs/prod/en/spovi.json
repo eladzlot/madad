@@ -1,0 +1,197 @@
+{
+  "id": "spovi",
+  "version": "1.0.0",
+  "questionnaires": [
+    {
+      "id": "spovi",
+      "meta": {
+        "domains": [
+          "anxiety"
+        ],
+        "type": "severity",
+        "populations": [
+          "adult"
+        ],
+        "tags": [
+          "emetophobia",
+          "exposure"
+        ],
+        "source": "Veale et al. (2013), Cognitive Therapy and Research 37:595–604 — English original, official form from veale.co.uk/scales"
+      },
+      "title": "Specific Phobia of Vomiting Inventory (SPOVI)",
+      "description": "A 14-item measure of the severity of specific phobia of vomiting (emetophobia) over the past week, covering avoidance and threat monitoring; used for screening and for tracking change in treatment.",
+      "keywords": [
+        "SPOVI",
+        "emetophobia",
+        "vomiting",
+        "specific phobia",
+        "nausea",
+        "fear of vomiting"
+      ],
+      "defaultOptionSetId": "frequency_5",
+      "optionSets": {
+        "frequency_5": [
+          {
+            "label": "Not at all",
+            "value": 0
+          },
+          {
+            "label": "A little",
+            "value": 1
+          },
+          {
+            "label": "Often",
+            "value": 2
+          },
+          {
+            "label": "A lot",
+            "value": 3
+          },
+          {
+            "label": "All the time",
+            "value": 4
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "intro",
+          "type": "instructions",
+          "text": "Please tick the box that best describes how your fear of vomiting has affected you OVER THE PAST WEEK, INCLUDING TODAY."
+        },
+        {
+          "id": "1",
+          "type": "select",
+          "text": "I have been worrying about myself or others vomiting"
+        },
+        {
+          "id": "2",
+          "type": "select",
+          "text": "I have been avoiding adults or children because of my fear of vomiting"
+        },
+        {
+          "id": "3",
+          "type": "select",
+          "text": "I have been avoiding situations or activities because of my fear of vomiting"
+        },
+        {
+          "id": "4",
+          "type": "select",
+          "text": "I have been trying to find reasons to explain why I feel nauseous"
+        },
+        {
+          "id": "5",
+          "type": "select",
+          "text": "I have been avoiding objects that other people have touched because of my fear of vomiting"
+        },
+        {
+          "id": "6",
+          "type": "select",
+          "text": "I have been focussed on whether I feel ill and could vomit rather than on my surroundings"
+        },
+        {
+          "id": "7",
+          "type": "select",
+          "text": "I have been looking at others to see if they may be ill and vomiting"
+        },
+        {
+          "id": "8",
+          "type": "select",
+          "text": "If I think I am going to vomit, I do something to try to stop myself from vomiting"
+        },
+        {
+          "id": "9",
+          "type": "select",
+          "text": "I have been trying to avoid or control any thoughts or images about vomiting"
+        },
+        {
+          "id": "10",
+          "type": "select",
+          "text": "I have been restricting the amount or type of food I eat or alcohol I drink because of my fear of vomiting"
+        },
+        {
+          "id": "11",
+          "type": "select",
+          "text": "I have been feeling nauseous"
+        },
+        {
+          "id": "12",
+          "type": "select",
+          "text": "I have been thinking about how to stop myself or others from vomiting"
+        },
+        {
+          "id": "13",
+          "type": "select",
+          "text": "I have been seeking reassurance that I or others will not be ill and vomit"
+        },
+        {
+          "id": "14",
+          "type": "select",
+          "text": "I have escaped from situations because I am afraid I or others may vomit"
+        }
+      ],
+      "scoring": {
+        "method": "subscales",
+        "subscales": {
+          "avoidance": [
+            "2",
+            "3",
+            "5",
+            "7",
+            "9",
+            "10",
+            "14"
+          ],
+          "threat_monitoring": [
+            "1",
+            "4",
+            "6",
+            "8",
+            "11",
+            "12",
+            "13"
+          ]
+        }
+      },
+      "subscaleLabels": {
+        "avoidance": "Avoidance",
+        "threat_monitoring": "Threat Monitoring"
+      },
+      "interpretations": {
+        "target": "total",
+        "type": "screening",
+        "ranges": [
+          {
+            "min": 0,
+            "max": 10,
+            "label": "Below the screening cutoff"
+          },
+          {
+            "min": 11,
+            "max": 56,
+            "label": "Positive screen — possible specific phobia of vomiting"
+          }
+        ],
+        "cutoffs": [
+          {
+            "value": 11,
+            "label": "Screening cutoff"
+          }
+        ]
+      },
+      "psychometrics": {
+        "reliability": 0.91,
+        "sd": 12.95,
+        "source": "Veale et al. (2013), emetophobia group (n = 95): Cronbach's α and SD. One-week test-retest r = .85 not used (n = 31)"
+      },
+      "alerts": [
+        {
+          "id": "above_cutoff",
+          "condition": "score.spovi >= 11",
+          "message": "Positive emetophobia screen",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

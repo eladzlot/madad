@@ -2386,6 +2386,56 @@
       }
     },
     {
+      "id": "spovi",
+      "kind": "questionnaire",
+      "title": "שאלון פוביה מהקאה (SPOVI)",
+      "description": "שאלון בן 14 פריטים להערכת חומרת פוביה מהקאה (אמטופוביה) בשבוע האחרון: הימנעות וניטור איומים; משמש לסינון ולמעקב אחר שינוי בטיפול.",
+      "keywords": [
+        "SPOVI",
+        "emetophobia",
+        "vomiting",
+        "specific phobia",
+        "פוביה מהקאה",
+        "אמטופוביה",
+        "הקאה",
+        "בחילה",
+        "פוביה ספציפית"
+      ],
+      "itemCount": 14,
+      "estMinutes": 2,
+      "hasConditional": false,
+      "domains": [
+        "anxiety"
+      ],
+      "type": "severity",
+      "populations": [
+        "adult"
+      ],
+      "tags": [
+        "emetophobia",
+        "exposure"
+      ],
+      "featured": false,
+      "languages": [
+        "he",
+        "en"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Specific Phobia of Vomiting Inventory (SPOVI)",
+          "description": "A 14-item measure of the severity of specific phobia of vomiting (emetophobia) over the past week, covering avoidance and threat…",
+          "keywords": [
+            "SPOVI",
+            "emetophobia",
+            "vomiting",
+            "specific phobia",
+            "nausea",
+            "fear of vomiting"
+          ]
+        }
+      }
+    },
+    {
       "id": "standard_intake",
       "kind": "battery",
       "title": "שאלון בדיקה",
